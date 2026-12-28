@@ -51,8 +51,8 @@ const ICONS = {
 const CART_ITEMS = [
   { id: "milk", cat: "dairy", photo: `${ASSET_BASE}photos/milk.png?v=5`, emoji: "🥛", name: "Молоко Parmalat 3,5%, 1 л", unit: "$2.25 / шт", qty: "2 шт", discount: "-15%", oldPrice: 5.30, price: 4.50, rating: "4.9 (840)" },
   { id: "chicken", cat: "meat", photo: `${ASSET_BASE}photos/meat.png?v=5`, emoji: "🍗", name: "Филе куриное охлаждённое", unit: "$8.50 / кг", qty: "1 кг", discount: "-12%", oldPrice: 9.65, price: 8.50, rating: "4.8 (615)" },
-  { id: "tomato", cat: "produce", photo: `${ASSET_BASE}photos/tomato.png?v=5`, emoji: "🍅", name: "Томаты черри и огурцы", unit: "$6.00 / кг", qty: "1.2 кг", discount: "-20%", oldPrice: 9.00, price: 7.20, rating: "4.8 (430)" },
-  { id: "bread", cat: "bakery", photo: `${ASSET_BASE}photos/bread.png?v=5`, emoji: "🥖", name: "Хлеб ремесленный и масло", unit: "$3.80 / набор", qty: "1 шт", discount: null, oldPrice: null, price: 3.80, rating: "4.9 (290)" }
+  { id: "tomato", cat: "produce", photo: `${ASSET_BASE}photos/tomato.png?v=5`, emoji: "🍅", name: "Томаты черри на ветке", unit: "$6.00 / кг", qty: "1.2 кг", discount: "-20%", oldPrice: 9.00, price: 7.20, rating: "4.8 (430)" },
+  { id: "bread", cat: "bakery", photo: `${ASSET_BASE}photos/bread.png?v=6`, emoji: "🥖", name: "Хлеб ремесленный на закваске, 500 г", unit: "$3.80 / шт", qty: "1 шт", discount: null, oldPrice: null, price: 3.80, rating: "4.9 (290)" }
 ];
 
 const MAGNUM_CATALOG_EXTRAS = [
