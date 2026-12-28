@@ -1039,10 +1039,10 @@ p,
 
 .product-disc-tag {
   position: absolute;
-  left: 0;
-  bottom: 0;
-  padding: 3px 8px;
-  border-radius: 0 10px 0 12px;
+  left: -1px;
+  bottom: -1px;
+  padding: 3px 8px 4px 9px;
+  border-radius: 0 10px 0 0;
   background: var(--kaspi-red);
   color: #FFFFFF;
   font-size: 11.5px;
