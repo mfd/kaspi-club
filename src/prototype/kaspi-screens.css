@@ -443,6 +443,12 @@ p,
   background: #3A3B40;
 }
 
+.phone-screen.theme-dark .msg-card.unread {
+  background: linear-gradient(180deg, rgba(47, 134, 216, 0.14) 0%, #1E1E1E 100%);
+  border-color: rgba(77, 163, 245, 0.28);
+  box-shadow: none;
+}
+
 .phone-screen.theme-dark .saved-celebration {
   background: linear-gradient(180deg, rgba(93, 152, 38, 0.16) 0%, #1E1E1E 100%);
   border-color: rgba(129, 196, 80, 0.24);
