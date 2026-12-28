@@ -1626,6 +1626,15 @@ p,
   flex-shrink: 0;
 }
 
+.kaspi-checkbox.unchecked {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px #BDBDBD;
+}
+
+.phone-screen.theme-dark .kaspi-checkbox.unchecked {
+  box-shadow: inset 0 0 0 1.5px #636366;
+}
+
 .merchant-card {
   background: #FFFFFF;
   margin: 0 -14px;

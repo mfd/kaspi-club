@@ -311,6 +311,7 @@ function createInitialState() {
     deliveryMode: "courier",
     theme: "light",
     cart: { milk: 1, chicken: 1, tomato: 1, bread: 1 },
+    unselectedCart: {},
     shopCart: {},
     magnumFilter: "all",
     magnumSort: "popular",
@@ -1078,7 +1079,11 @@ function renderScreen0() {
 /* Screen 1: Authentic Kaspi Magnum Cart (IMG_1082!) */
 function renderScreen1(isLimitExhausted = false) {
   const count = getCartCount();
-  const subtotal = getCartSubtotal(); // 24.00
+  const activeItems = getActiveCartItems();
+  const selectedItems = activeItems.filter(it => !state.unselectedCart[it.id]);
+  const selectedCount = selectedItems.reduce((acc, it) => acc + it.count, 0);
+  const allSelected = activeItems.length > 0 && selectedItems.length === activeItems.length;
+  const subtotal = +selectedItems.reduce((acc, it) => acc + it.lineTotal, 0).toFixed(2);
   const deliveriesLeft = isLimitExhausted ? 0 : Math.max(0, state.maxDeliveries - state.deliveriesUsed);
   const slot = isLimitExhausted ? SLOTS.express : SLOTS[state.selectedSlot];
 
@@ -1113,10 +1118,10 @@ function renderScreen1(isLimitExhausted = false) {
     </header>
 
     <div class="cart-select-bar">
-      <div class="check-label">
-        <span class="kaspi-checkbox">${ICONS.checkSm}</span>
+      <button class="check-label" style="border:none;background:transparent;padding:0;cursor:pointer;font-family:inherit;" data-action="toggle-select-all" type="button">
+        <span class="kaspi-checkbox ${allSelected ? '' : 'unchecked'}">${allSelected ? ICONS.checkSm : ""}</span>
         <span>Выбрать все</span>
-      </div>
+      </button>
       <button class="link-btn" data-action="clear-cart" type="button">Удалить выбранные</button>
     </div>
 
@@ -1130,10 +1135,10 @@ function renderScreen1(isLimitExhausted = false) {
 
       <div class="merchant-card">
         <div class="merchant-head">
-          <div class="merchant-name">
-            <span class="kaspi-checkbox">${ICONS.checkSm}</span>
+          <button class="merchant-name" style="border:none;background:transparent;padding:0;cursor:pointer;font-family:inherit;" data-action="toggle-select-all" type="button">
+            <span class="kaspi-checkbox ${allSelected ? '' : 'unchecked'}">${allSelected ? ICONS.checkSm : ""}</span>
             <span>MAGNUM</span>
-          </div>
+          </button>
           ${ICONS.chevronRight}
         </div>
 
@@ -1161,9 +1166,11 @@ function renderScreen1(isLimitExhausted = false) {
           </button>
         `}
 
-        ${getActiveCartItems().map(item => `
+        ${activeItems.map(item => {
+          const isChecked = !state.unselectedCart[item.id];
+          return `
           <div class="magnum-cart-row">
-            <span class="kaspi-checkbox" style="margin-top:20px;">${ICONS.checkSm}</span>
+            <button type="button" class="kaspi-checkbox ${isChecked ? '' : 'unchecked'}" style="margin-top:24px;border:none;cursor:pointer;" data-action="toggle-cart-item" data-id="${item.id}" aria-label="Выбрать товар">${isChecked ? ICONS.checkSm : ""}</button>
             <div class="magnum-thumb"><img src="${item.photo}" alt="${item.name}" /></div>
             <div class="magnum-item-body">
               ${item.discount ? `<span class="discount-tag">${item.discount}</span>` : ""}
@@ -1180,7 +1187,8 @@ function renderScreen1(isLimitExhausted = false) {
               </div>
             </div>
           </div>
-        `).join("")}
+        `;
+        }).join("")}
       </div>
 
       ${isLimitExhausted ? `
@@ -1202,15 +1210,17 @@ function renderScreen1(isLimitExhausted = false) {
     </div>
 
     <!-- Floating Blue Checkout Bar (IMG_1082 EXACT!) -->
-    <div class="cart-floating-wrap">
-      <button class="cart-blue-bar" data-action="${isLimitExhausted ? 'toast-fullprice' : 'go-delivery'}" type="button">
-        <div class="cart-bar-left">
-          <span class="cart-bar-total">${isLimitExhausted ? fmtMoneyFull(subtotal + 4.5) : fmtMoneyFull(subtotal)}</span>
-          <span class="cart-bar-count">${isLimitExhausted ? `${fmtItemsCount(getCartCount())} + доставка $4.50` : fmtItemsCount(getCartCount())}</span>
-        </div>
-        <span class="cart-bar-cta">Продолжить</span>
-      </button>
-    </div>
+    ${selectedCount > 0 ? `
+      <div class="cart-floating-wrap">
+        <button class="cart-blue-bar" data-action="${isLimitExhausted ? 'toast-fullprice' : 'go-delivery'}" type="button">
+          <div class="cart-bar-left">
+            <span class="cart-bar-total">${isLimitExhausted ? fmtMoneyFull(subtotal + 4.5) : fmtMoneyFull(subtotal)}</span>
+            <span class="cart-bar-count">${isLimitExhausted ? `${fmtItemsCount(selectedCount)} + доставка $4.50` : fmtItemsCount(selectedCount)}</span>
+          </div>
+          <span class="cart-bar-cta">Продолжить</span>
+        </button>
+      </div>
+    ` : ""}
 
     ${renderShopTabBar("cart", getCartCount())}
   `;
@@ -3404,8 +3414,32 @@ const handleClick = (e) => {
       render();
       break;
     }
+    case "toggle-cart-item": {
+      const pid = actionEl.dataset.id;
+      if (pid) {
+        if (state.unselectedCart[pid]) delete state.unselectedCart[pid];
+        else state.unselectedCart[pid] = true;
+        render();
+      }
+      break;
+    }
+    case "toggle-select-all": {
+      const activeIds = getActiveCartItems().map(i => i.id);
+      const anyUnselected = activeIds.some(id => state.unselectedCart[id]);
+      if (anyUnselected) {
+        state.unselectedCart = {};
+      } else {
+        activeIds.forEach(id => { state.unselectedCart[id] = true; });
+      }
+      render();
+      break;
+    }
     case "clear-cart": {
-      state.cart = {};
+      const activeIds = getActiveCartItems().map(i => i.id);
+      activeIds.forEach(id => {
+        if (!state.unselectedCart[id]) delete state.cart[id];
+      });
+      state.unselectedCart = {};
       render();
       break;
     }
