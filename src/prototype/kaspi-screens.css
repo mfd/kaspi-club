@@ -1597,12 +1597,12 @@ p,
    ========================================================= */
 .cart-select-bar {
   background: #FFFFFF;
-  padding: 8px 16px 12px;
+  padding: 10px 16px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-radius: 0 0 18px 18px;
-  margin-bottom: 2px;
+  border-radius: 0 0 20px 20px;
+  margin-bottom: 0;
 }
 
 .check-label {
@@ -1628,11 +1628,13 @@ p,
 
 .merchant-card {
   background: #FFFFFF;
-  border-radius: 18px;
-  padding: 14px 16px 16px;
+  margin: 0 -14px;
+  border-radius: 20px 20px 0 0;
+  padding: 16px 16px 24px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 18px;
+  flex: 1;
 }
 
 .merchant-head {
@@ -1733,19 +1735,21 @@ p,
 .magnum-cart-row {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding-top: 10px;
-  border-top: 1px solid #F0F0F0;
+  gap: 12px;
+  padding-top: 0;
+  border-top: none;
 }
 
 .magnum-cart-row:first-of-type {
   border-top: none;
-  padding-top: 2px;
+  padding-top: 0;
 }
 
 .magnum-thumb {
-  width: 64px;
-  height: 64px;
+  width: 76px;
+  height: 76px;
+  border-radius: 12px;
+  border: 1px solid #EFEFEF;
   border-radius: 12px;
   background: #FFFFFF;
   border: 1px solid #ECECEC;
