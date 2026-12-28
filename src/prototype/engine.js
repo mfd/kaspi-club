@@ -1239,10 +1239,10 @@ function renderScreen3() {
           <div class="checkout-card-title">${isPostomat ? "Где заберёте" : "Куда доставить"}</div>
           <button class="link-btn" style="font-size:14px;font-weight:500;" data-action="go-delivery" type="button">Изменить</button>
         </div>
-        <div style="display:flex;align-items:flex-start;gap:10px;">
-          <div class="pay-card-badge" style="width:32px;height:32px;border-radius:10px;background:${isPostomat ? 'var(--kaspi-red)' : '#F50F64'};font-size:13px;">
-            ${isPostomat ? 'K' : 'm'}
-          </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          ${isPostomat
+            ? `<div style="width:32px;height:32px;border-radius:10px;background:var(--kaspi-red);color:#FFFFFF;font-family:'Roboto Slab',Georgia,serif;font-weight:700;font-size:15px;line-height:1;padding-bottom:1px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">K</div>`
+            : `<div style="width:32px;height:32px;border-radius:10px;background:#F50F64;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5.6 15.8L7.4 8.6h2.1l1.2 4.3 2.5-4.3h2.2l-1.8 7.2h-1.8l1.1-4.5-2.6 4.5H8.8l-1-4.4-1 4.4H5.6z" fill="#FFFFFF"/><path d="M15.6 9.8h2.6l-.4 1.4h-2.5l.3-1.4zm-.5 2.1h2.4l-.4 1.3h-2.3l.3-1.3z" fill="#FFFFFF" fill-opacity="0.88"/></svg></div>`}
           <div>
             <div style="font-size:14.5px;color:var(--text-primary);line-height:1.35;">
               ${isPostomat
