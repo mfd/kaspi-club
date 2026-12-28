@@ -1657,7 +1657,7 @@ function renderScreen6() {
     <header class="kaspi-navbar bordered">
       <div></div>
       <div class="nav-title">Сообщения</div>
-      <div class="nav-right-label">29 дек</div>
+      <div></div>
     </header>
 
     <div class="scroll-area has-tabbar">
@@ -1982,7 +1982,7 @@ function renderScreen8() {
     <header class="kaspi-navbar bordered">
       <div></div>
       <div class="nav-title">Kaspi Club</div>
-      <div class="nav-right-label">1 янв</div>
+      <div></div>
     </header>
 
     <div class="scroll-area has-tabbar">
@@ -2535,7 +2535,7 @@ function renderScreenR3() {
     <header class="kaspi-navbar bordered">
       <div></div>
       <div class="nav-title">Заказ и подписка</div>
-      <div class="nav-right-label">1 янв</div>
+      <div></div>
     </header>
 
     <div class="scroll-area has-dock" style="gap:12px;">
@@ -2720,7 +2720,7 @@ function renderScreenR5() {
     <header class="kaspi-navbar bordered">
       <div></div>
       <div class="nav-title">Заказ оформлен</div>
-      <div class="nav-right-label">1 янв</div>
+      <div></div>
     </header>
 
     <div class="scroll-area has-dock" style="gap:12px;">
@@ -2792,7 +2792,7 @@ function renderScreenEdgeDDone() {
     <header class="kaspi-navbar bordered">
       <div></div>
       <div class="nav-title">Kaspi Club</div>
-      <div class="nav-right-label">29 дек</div>
+      <div></div>
     </header>
 
     <div class="scroll-area has-dock" style="gap:12px;">
