@@ -28,6 +28,9 @@ const ICONS = {
   grocery: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14l-1.5 9h-11L5 10z"/><path d="M8 10l3-5"/><path d="M16 10l-3-5"/></svg>`,
   pharmacy: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F14635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M9 6V4.5A1.5 1.5 0 0110.5 3h3A1.5 1.5 0 0115 4.5V6"/><path d="M12 10v6M9 13h6"/></svg>`,
   restaurants: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F14635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7a3 3 0 006 0V3M10 3v18"/><path d="M18 3v18M18 3c-2 2-2.5 5-2.5 8H18"/></svg>`,
+  ecoShop: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F14635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1.5 1.5 0 001.5 1.2h8.8a1.5 1.5 0 001.4-1.1L21 7.5H6.2"/><circle cx="9.5" cy="19.5" r="1.4" fill="#F14635" stroke="none"/><circle cx="17.5" cy="19.5" r="1.4" fill="#F14635" stroke="none"/></svg>`,
+  ecoMagnum: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#F50F64"/><path d="M5.6 15.8L7.4 8.6h2.1l1.2 4.3 2.5-4.3h2.2l-1.8 7.2h-1.8l1.1-4.5-2.6 4.5H8.8l-1-4.4-1 4.4H5.6z" fill="#FFFFFF"/><path d="M15.6 9.8h2.6l-.4 1.4h-2.5l.3-1.4zm-.5 2.1h2.4l-.4 1.3h-2.3l.3-1.3z" fill="#FFFFFF" fill-opacity="0.88"/></svg>`,
+  ecoPets: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F14635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="8.5" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="16.5" cy="8.5" r="1.8"/><circle cx="19" cy="12.5" r="1.6"/><path d="M8.5 14.2c1-1.4 2.1-2.2 3.5-2.2s2.5.8 3.5 2.2c1.1 1.5 1.5 3.8-.5 4.6-1.2.5-2.1-.1-3-.1s-1.8.6-3 .1c-2-.8-1.6-3.1-.5-4.6z"/></svg>`,
   spark: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/></svg>`,
   /* 4-Tab Official Kaspi Home Icons (antigravity/icons/svg/tab-*.svg) */
   tabHome: `<svg width="24" height="24" viewBox="0 0 28 28" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.95 2.82913L4.20002 9.39163C3.75935 9.72212 3.50002 10.2408 3.50002 10.7916V23.9166C3.50002 24.8831 4.28352 25.6666 5.25002 25.6666H9.91668L10.0852 25.6586C10.9726 25.5738 11.6667 24.8263 11.6667 23.9166V18.6666H16.3333V23.9166C16.3333 24.8831 17.1168 25.6666 18.0833 25.6666H22.75C23.7165 25.6666 24.5 24.8831 24.5 23.9166V10.7916C24.5 10.2408 24.2407 9.72212 23.8 9.39163L15.05 2.82913C14.4278 2.36246 13.5722 2.36246 12.95 2.82913ZM13.9988 4.95713L22.1667 11.0833V23.3333H18.6667V18.0833C18.6667 17.1168 17.8832 16.3333 16.9167 16.3333H11.0833L10.9148 16.3413C10.0274 16.4261 9.33335 17.1736 9.33335 18.0833V23.3333H5.83335V11.0821L13.9988 4.95713ZM10.5 12.8333H17.5C18.1443 12.8333 18.6667 13.3556 18.6667 14C18.6667 14.6443 18.1443 15.1666 17.5 15.1666H10.5C9.85568 15.1666 9.33335 14.6443 9.33335 14C9.33335 13.3556 9.85568 12.8333 10.5 12.8333Z" fill="currentColor"/></svg>`,
@@ -931,11 +934,11 @@ function renderScreen0() {
             <span class="eco-srv-check" aria-hidden="true">
               <svg width="7" height="7" viewBox="0 0 12 12" fill="none"><path d="M2.4 6.2L4.9 8.7L9.6 3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
-            <span class="eco-srv-icon"><img src="${ASSET_BASE}icons/png/Shop.png" alt="Магазин" /></span>
+            <span class="eco-srv-icon">${ICONS.ecoShop}</span>
             <span class="eco-srv-name">Магазин</span>
           </div>
           <div class="eco-srv-pill">
-            <span class="eco-srv-icon"><img src="${ASSET_BASE}icons/png/Magnum.png" alt="Magnum" /></span>
+            <span class="eco-srv-icon">${ICONS.ecoMagnum}</span>
             <span class="eco-srv-name">Magnum</span>
           </div>
           <div class="eco-srv-pill">
@@ -947,7 +950,7 @@ function renderScreen0() {
             <span class="eco-srv-name">Рестораны</span>
           </div>
           <div class="eco-srv-pill">
-            <span class="eco-srv-icon"><img src="${ASSET_BASE}icons/png/Deals.png" alt="Зоотовары" /></span>
+            <span class="eco-srv-icon">${ICONS.ecoPets}</span>
             <span class="eco-srv-name">Зоотовары</span>
           </div>
         </div>
@@ -1962,11 +1965,11 @@ function renderScreen8() {
         <div class="card-title">Где работают бесплатные доставки</div>
         <div class="eco-services-strip" style="margin-bottom:10px;">
           <div class="eco-srv-pill">
-            <span class="eco-srv-icon"><img src="${ASSET_BASE}icons/png/Shop.png" alt="Магазин" /></span>
+            <span class="eco-srv-icon">${ICONS.ecoShop}</span>
             <span class="eco-srv-name">Магазин</span>
           </div>
           <div class="eco-srv-pill">
-            <span class="eco-srv-icon"><img src="${ASSET_BASE}icons/png/Magnum.png" alt="Magnum" /></span>
+            <span class="eco-srv-icon">${ICONS.ecoMagnum}</span>
             <span class="eco-srv-name">Magnum</span>
           </div>
           <div class="eco-srv-pill">
@@ -1978,7 +1981,7 @@ function renderScreen8() {
             <span class="eco-srv-name">Рестораны</span>
           </div>
           <div class="eco-srv-pill">
-            <span class="eco-srv-icon"><img src="${ASSET_BASE}icons/png/Deals.png" alt="Зоотовары" /></span>
+            <span class="eco-srv-icon">${ICONS.ecoPets}</span>
             <span class="eco-srv-name">Зоотовары</span>
           </div>
         </div>
@@ -2316,11 +2319,11 @@ function renderScreenR1() {
         <div style="font-size:13.5px;font-weight:700;color:var(--text-primary);">6 доставок действуют в 5 сервисах</div>
         <div class="eco-services-strip">
           <div class="eco-srv-pill">
-            <span class="eco-srv-icon"><img src="${ASSET_BASE}icons/png/Shop.png" alt="Магазин" /></span>
+            <span class="eco-srv-icon">${ICONS.ecoShop}</span>
             <span class="eco-srv-name">Магазин</span>
           </div>
           <div class="eco-srv-pill">
-            <span class="eco-srv-icon"><img src="${ASSET_BASE}icons/png/Magnum.png" alt="Magnum" /></span>
+            <span class="eco-srv-icon">${ICONS.ecoMagnum}</span>
             <span class="eco-srv-name">Magnum</span>
           </div>
           <div class="eco-srv-pill">
@@ -2332,7 +2335,7 @@ function renderScreenR1() {
             <span class="eco-srv-name">Аптека</span>
           </div>
           <div class="eco-srv-pill">
-            <span class="eco-srv-icon"><img src="${ASSET_BASE}icons/png/Deals.png" alt="Зоотовары" /></span>
+            <span class="eco-srv-icon">${ICONS.ecoPets}</span>
             <span class="eco-srv-name">Зоотовары</span>
           </div>
         </div>
