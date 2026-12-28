@@ -436,6 +436,18 @@ p,
   color: #FAFAFA;
 }
 
+.phone-screen.theme-dark .saved-celebration {
+  background: linear-gradient(180deg, rgba(93, 152, 38, 0.16) 0%, #1E1E1E 100%);
+  border-color: rgba(129, 196, 80, 0.24);
+  color: #FAFAFA;
+}
+
+.phone-screen.theme-dark .saved-celebration-kicker {
+  background: rgba(129, 196, 80, 0.14);
+  border-color: rgba(129, 196, 80, 0.24);
+  color: #FAFAFA;
+}
+
 .phone-screen.theme-dark .meter-track,
 .phone-screen.theme-dark .btn:disabled {
   background: #2C2C2E;
