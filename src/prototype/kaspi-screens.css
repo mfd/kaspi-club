@@ -4348,11 +4348,12 @@ p,
   display: grid;
   grid-template-rows: repeat(2, auto);
   grid-auto-flow: column;
-  grid-auto-columns: 76px;
-  gap: 10px 8px;
+  grid-auto-columns: 72px;
+  gap: 10px 6px;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 4px 0 6px;
+  margin: 0 -14px;
+  padding: 4px 14px 6px;
   cursor: grab;
   user-select: none;
 }
@@ -4402,12 +4403,11 @@ p,
 }
 
 .magnum-cat-box img {
-  width: 58px;
-  height: 58px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 14px;
   pointer-events: none;
-  mix-blend-mode: multiply;
 }
 
 .phone-screen.theme-dark .magnum-cat-box img {
@@ -4823,4 +4823,215 @@ p,
   line-height: 1.3;
   color: var(--text-primary);
   max-width: 260px;
+}
+
+/* =========================================================
+   SHOP HOME SCREEN (Главная Магазина Kaspi.kz)
+   ========================================================= */
+.shop-promo-rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -14px;
+  padding: 0 14px;
+}
+
+.shop-promo-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.shop-promo-card {
+  position: relative;
+  flex: 0 0 154px;
+  height: 98px;
+  border: none;
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.shop-promo-card.holiday {
+  background: linear-gradient(135deg, #2D4A3E 0%, #5B2323 100%);
+  color: #FFFFFF;
+}
+
+.shop-promo-card.home {
+  background: linear-gradient(135deg, #ECE8DC 0%, #E2DAC4 100%);
+  color: #1C1C1C;
+}
+
+.shop-promo-card.tech {
+  background: linear-gradient(135deg, #E2F1FE 0%, #D9F7C7 100%);
+  color: #1C1C1C;
+}
+
+.shop-promo-title {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.shop-promo-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.shop-promo-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.shop-promo-badge.red {
+  background: var(--kaspi-red);
+}
+
+.shop-promo-badge.green {
+  background: var(--kaspi-green);
+}
+
+.shop-promo-footer.red {
+  margin: 0 -10px -10px;
+  padding: 6px 10px;
+  background: var(--kaspi-red);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.shop-promo-footer.red strong {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.shop-promo-footer.red span {
+  font-size: 9.5px;
+  opacity: 0.92;
+}
+
+.shop-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px 4px;
+}
+
+.shop-cat-tile {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.shop-cat-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: #F4F5F7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.shop-cat-box img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.shop-cat-box.full {
+  background: transparent;
+}
+
+.shop-cat-box.full img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 14px;
+  mix-blend-mode: normal;
+}
+
+.shop-cat-box.club {
+  background: var(--kaspi-green);
+}
+
+.shop-cat-club-badge {
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.phone-screen.theme-dark .shop-cat-box {
+  background: #FFFFFF;
+}
+
+.phone-screen.theme-dark .shop-cat-box.club {
+  background: var(--kaspi-green);
+}
+
+.phone-screen.theme-dark .shop-cat-box.full {
+  background: transparent;
+}
+
+.shop-cat-lbl {
+  font-size: 11px;
+  line-height: 1.15;
+  color: var(--text-primary);
+  text-align: center;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.shop-home-card .product-media {
+  aspect-ratio: 1 / 1;
+  height: auto;
+  background: #F5F5F7;
+  border: none;
+  border-radius: 14px;
+}
+
+.shop-home-card .product-media img,
+.magnum-card-clean .product-media img,
+.fav-product-card .product-media img {
+  mix-blend-mode: multiply;
+}
+
+.phone-screen.theme-dark .shop-home-card .product-media {
+  background: #FFFFFF;
+}
+
+.phone-screen.theme-dark .shop-home-card .product-media img,
+.phone-screen.theme-dark .magnum-card-clean .product-media img,
+.phone-screen.theme-dark .fav-product-card .product-media img {
+  mix-blend-mode: normal;
+}
+
+.shop-home-card .product-disc-tag {
+  left: 0;
+  bottom: 0;
+  border-radius: 0 10px 0 14px;
+  padding: 3px 8px;
+  font-size: 12px;
 }

@@ -75,8 +75,8 @@ const MAGNUM_CATALOG_EXTRAS = [
 const ALL_MAGNUM_PRODUCTS = [...CART_ITEMS, ...MAGNUM_CATALOG_EXTRAS];
 
 const SHOP_PRODUCTS = [
-  { id: "macbook", cat: "electronics", photo: `${ASSET_BASE}photos/macbook.png?v=5`, name: "Apple MacBook Air 13 M4 / 16 ГБ", price: 1190.00, oldPrice: null, tag: "3% Б", tagColor: "var(--kaspi-green)", rating: "5.0", reviews: "(58)", isShop: true },
-  { id: "sony", cat: "electronics", photo: `${ASSET_BASE}photos/headphones.png?v=5`, name: "Наушники Sony WH-CH520", price: 49.00, oldPrice: 58.00, tag: "-15%", tagColor: "", rating: "4.9", reviews: "(1 240)", isShop: true }
+  { id: "macbook", cat: "electronics", photo: `${ASSET_BASE}photos/macbook.png?v=5`, name: "Apple MacBook Air 15 / Apple M5 / 24 ГБ / SSD 512 ГБ", price: 1172.00, oldPrice: null, tag: "3% Б", tagColor: "var(--kaspi-green)", rating: "5.0", reviews: "(8)", isShop: true },
+  { id: "sony", cat: "electronics", photo: `${ASSET_BASE}photos/headphones.png?v=5`, name: "Наушники Sony WH-CH520 чёрный", price: 49.00, oldPrice: 58.00, tag: "-15%", tagColor: "", rating: "4.9", reviews: "(1 240)", isShop: true }
 ];
 
 const SLOTS = {
@@ -320,6 +320,7 @@ function createInitialState() {
     unselectedCart: {},
     shopCart: {},
     magnumFilter: "all",
+    magnumCatKey: "all",
     magnumSort: "popular",
     favorites: { macbook: true, sony: true, milk: true, tomato: true, coffee: true },
     favTab: "products",
@@ -638,83 +639,137 @@ function renderScreenHome() {
 
 function renderScreenShop() {
   const searchSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9E9E9E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
+  const camSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 012-2h2l1.5-2h5L16 6h2a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"/><circle cx="12" cy="13" r="3.5"/></svg>`;
+  const closeSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`;
   const shopCount = Object.values(state.shopCart || {}).reduce((a, b) => a + (b || 0), 0);
   const shopTotal = SHOP_PRODUCTS.reduce((sum, p) => sum + p.price * ((state.shopCart && state.shopCart[p.id]) || 0), 0);
 
+  const catIcons = {
+    all: `<svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="3" y="3" width="9" height="9" rx="2.5" fill="#D1D5DB"/><rect x="15" y="3" width="9" height="9" rx="2.5" fill="#D1D5DB"/><rect x="3" y="15" width="9" height="9" rx="2.5" fill="#D1D5DB"/><circle cx="19" cy="19" r="4.2" stroke="#F14635" stroke-width="2.2"/><path d="M22 22l3 3" stroke="#F14635" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+    clothes: `<svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M9 5l5 3 5-3 4 4-3 3v11H8V12L5 9l4-4z" fill="#A16207" fill-opacity="0.18" stroke="#78350F" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
+    shoes: `<svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M4 18c0-2 1.5-3.5 3.5-4l4-4 3 2c2 1.2 5 1.5 8 1.5 1.5 0 2.5 1 2.5 2.5v2.5c0 1-.8 1.5-1.8 1.5H5.5C4.5 20 4 19 4 18z" fill="#1D4ED8" fill-opacity="0.18" stroke="#1E40AF" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 18.5h21" stroke="#1E40AF" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+    certs: `<svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="4" y="8" width="20" height="13" rx="3" fill="#FB7185" fill-opacity="0.22" stroke="#E11D48" stroke-width="1.7"/><path d="M14 8v13M4 13h20" stroke="#E11D48" stroke-width="1.7"/><path d="M14 8c-1.8-2.5-4.5-2.5-4.5-.5S12 8 14 8zm0 0c1.8-2.5 4.5-2.5 4.5-.5S16 8 14 8z" stroke="#E11D48" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+    pharmacy: `<svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="4" y="7" width="20" height="15" rx="4" fill="#F14635" fill-opacity="0.14" stroke="#F14635" stroke-width="1.8"/><path d="M10 7V5.5A1.5 1.5 0 0111.5 4h5A1.5 1.5 0 0118 5.5V7" stroke="#F14635" stroke-width="1.8"/><path d="M14 11v7M10.5 14.5h7" stroke="#F14635" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+    appliances: `<svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="6" y="4" width="16" height="20" rx="3" fill="#E5E7EB" stroke="#6B7280" stroke-width="1.7"/><circle cx="14" cy="15.5" r="4.5" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.7"/><path d="M9 7.5h4" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round"/></svg>`
+  };
+
+  const shopCategories = [
+    { id: "all", label: "Все категории", icon: catIcons.all, action: "tab-noop" },
+    { id: "clothes", label: "Одежда", icon: catIcons.clothes, action: "tab-noop" },
+    { id: "shoes", label: "Обувь", icon: catIcons.shoes, action: "tab-noop" },
+    { id: "pc", label: "Компьютеры", photo: `${ASSET_BASE}photos/macbook.png?v=5`, action: "tab-noop" },
+    { id: "gadgets", label: "Гаджеты", photo: `${ASSET_BASE}photos/headphones.png?v=5`, action: "tab-noop" },
+    { id: "magnum", label: "Magnum", photo: `${ASSET_BASE}icons/png/Magnum.png`, action: "go-magnum", fullImg: true },
+    { id: "certs", label: "Сертификаты", icon: catIcons.certs, action: "tab-noop" },
+    { id: "club", label: "Kaspi Club", badge: "$0", action: "go-sub" },
+    { id: "pharmacy", label: "Аптека", icon: catIcons.pharmacy, action: "tab-noop" },
+    { id: "appliances", label: "Техника", icon: catIcons.appliances, action: "tab-noop" }
+  ];
+
   return `
     <div class="kaspi-home-top">
-      <button class="nav-icon-btn" style="width:32px;height:32px;" data-action="tab-home" type="button" aria-label="Назад">${ICONS.backBlack}</button>
-      <div class="kaspi-search-pill">
-        ${searchSvg}
-        <span>Поиск товара</span>
+      <button class="nav-icon-btn" style="width:30px;height:30px;" data-action="go-delivery" type="button" aria-label="Адрес">${ICONS.pin}</button>
+      <div class="kaspi-search-pill" style="justify-content:space-between;">
+        <span style="display:inline-flex;align-items:center;gap:8px;">${searchSvg}<span>Поиск товара</span></span>
+        <span style="color:var(--text-secondary);display:inline-flex;">${camSvg}</span>
       </div>
+      <button class="magnum-close-circle" data-action="tab-home" type="button" aria-label="Закрыть">${closeSvg}</button>
     </div>
 
-    <div class="scroll-area ${shopCount > 0 ? 'has-cart-dock' : 'has-tabbar'}" style="padding-top:4px;gap:12px;">
-      <!-- Categories matching IMG_1069 -->
-      <div class="kaspi-service-grid" style="margin:0 -14px;padding-top:10px;">
-        <button class="kaspi-grid-item" data-action="go-magnum" type="button">
-          <span class="kaspi-grid-icon"><img src="${ASSET_BASE}icons/png/Magnum.png" alt="Magnum" /></span>
-          <span>Magnum</span>
-        </button>
-        <button class="kaspi-grid-item" data-action="tab-noop" type="button">
-          <span class="kaspi-grid-icon"><img src="${ASSET_BASE}icons/png/Deals.png" alt="Акции" /></span>
-          <span>Акции</span>
-        </button>
-        <button class="kaspi-grid-item" data-action="tab-noop" type="button">
-          <span class="kaspi-grid-icon"><img src="${ASSET_BASE}icons/png/KaspiRed.png" alt="Red+" /></span>
-          <span>Kaspi Red+</span>
-        </button>
-        <button class="kaspi-grid-item" data-action="go-sub" type="button">
-          <span class="kaspi-fin-badge" style="background:var(--kaspi-green);">$0</span>
-          <span>Kaspi Club</span>
-        </button>
-      </div>
-
-      <div class="section-heading" style="font-size:17px;">Вас могут заинтересовать</div>
-
-      <div class="product-grid">
-        ${SHOP_PRODUCTS.map(item => {
-          const qty = (state.shopCart && state.shopCart[item.id]) || 0;
-          const isFav = !!(state.favorites && state.favorites[item.id]);
-          return `
-            <div class="product-card">
-              <div class="product-media">
-                <img src="${item.photo}" alt="${item.name}" />
-                <button class="product-fav-btn ${isFav ? 'active' : ''}" data-action="toggle-favorite" data-id="${item.id}" type="button" aria-label="Избранное">${isFav ? ICONS.shopHeartFilled : ICONS.shopHeart}</button>
-                <span class="product-disc-tag" ${item.tagColor ? `style="background:${item.tagColor};"` : ""}>${item.tag}</span>
-                ${qty > 0 ? `
-                  <div class="product-in-cart-pill">
-                    <button class="product-pill-btn" data-action="shop-dec" data-id="${item.id}" type="button" aria-label="Уменьшить">−</button>
-                    <span>${qty}</span>
-                    <button class="product-pill-btn" data-action="shop-inc" data-id="${item.id}" type="button" aria-label="Добавить">+</button>
-                  </div>
-                ` : `
-                  <button class="product-plus-btn" data-action="shop-inc" data-id="${item.id}" type="button" aria-label="Добавить в корзину">+</button>
-                `}
-              </div>
-              <div class="product-price-row">
-                <span class="product-price-now ${item.oldPrice ? '' : 'regular'}">${fmtMoneyFull(item.price)}</span>
-                ${item.oldPrice ? `<span class="product-price-old">${fmtMoneyFull(item.oldPrice)}</span>` : ""}
-              </div>
-              <span class="product-sub-pill">Доставка $0 с Kaspi Club</span>
-              <div class="product-name">${item.name}</div>
-              <div class="product-rating"><strong>${item.rating}</strong><span class="star-red">★</span><span>${item.reviews}</span></div>
+    <div class="scroll-area ${shopCount > 0 ? 'has-cart-dock' : 'has-tabbar'}" style="padding-top:0;gap:8px;">
+      <!-- Top White Island: Promo Carousel + 2x5 Categories -->
+      <div class="catalog-top-island" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="shop-promo-rail">
+          <button class="shop-promo-card holiday" data-action="go-magnum" type="button">
+            <div class="shop-promo-badges">
+              <span class="shop-promo-badge red">до −50%</span>
+              <span class="shop-promo-badge green">до ⚡ 15% Б</span>
             </div>
-          `;
-        }).join("")}
+            <div class="shop-promo-footer red">
+              <strong>Новогодняя акция</strong>
+              <span>11–31 декабря</span>
+            </div>
+          </button>
+          <button class="shop-promo-card home" data-action="go-magnum" type="button">
+            <div class="shop-promo-title">Выгодные находки для дома</div>
+            <div class="shop-promo-badges">
+              <span class="shop-promo-badge green">до ⚡ 10% Б</span>
+              <span class="shop-promo-badge red">до −50%</span>
+            </div>
+          </button>
+          <button class="shop-promo-card tech" data-action="go-sub" type="button">
+            <div class="shop-promo-title">Всё с Kaspi Club</div>
+            <div class="shop-promo-badges">
+              <span class="shop-promo-badge green">доставка $0</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="shop-cat-grid">
+          ${shopCategories.map(c => `
+            <button class="shop-cat-tile" data-action="${c.action}" type="button">
+              <span class="shop-cat-box ${c.badge ? 'club' : ''} ${c.fullImg ? 'full' : ''}">
+                ${c.badge
+                  ? `<span class="shop-cat-club-badge">${c.badge}</span>`
+                  : c.photo
+                    ? `<img src="${c.photo}" alt="${c.label}" />`
+                    : c.icon}
+              </span>
+              <span class="shop-cat-lbl">${c.label}</span>
+            </button>
+          `).join("")}
+        </div>
       </div>
 
-      <button class="card" style="text-align:left;border:none;cursor:pointer;font-family:inherit;width:100%;" data-action="go-magnum" type="button">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <img class="kaspi-fin-img" src="${ASSET_BASE}icons/png/Magnum.png" alt="Magnum" style="width:40px;height:40px;" />
-          <div style="flex:1;">
-            <div style="font-size:15px;font-weight:700;color:var(--text-primary);">Продукты из Magnum</div>
-            <div class="footnote" style="color:var(--kaspi-green-dark);font-weight:500;">Доставка и сбор $0 с Kaspi Club</div>
-          </div>
-          ${ICONS.chevronRight}
+      <!-- Bottom White Island: Recommended Products + Magnum Bridge -->
+      <div class="catalog-main-island">
+        <div style="font-size:18px;font-weight:700;color:var(--text-primary);margin:0 0 10px;">
+          Вас могут заинтересовать
         </div>
-      </button>
+
+        <div class="product-grid">
+          ${SHOP_PRODUCTS.map(item => {
+            const qty = (state.shopCart && state.shopCart[item.id]) || 0;
+            const isFav = !!(state.favorites && state.favorites[item.id]);
+            return `
+              <div class="product-card shop-home-card">
+                <div class="product-media">
+                  <img src="${item.photo}" alt="${item.name}" />
+                  <button class="product-fav-btn ${isFav ? 'active' : ''}" data-action="toggle-favorite" data-id="${item.id}" type="button" aria-label="Избранное">${isFav ? ICONS.shopHeartFilled : ICONS.shopHeart}</button>
+                  <span class="product-disc-tag" ${item.tagColor ? `style="background:${item.tagColor};"` : ""}>${item.tag}</span>
+                  ${qty > 0 ? `
+                    <div class="product-in-cart-pill">
+                      <button class="product-pill-btn" data-action="shop-dec" data-id="${item.id}" type="button" aria-label="Уменьшить">−</button>
+                      <span>${qty}</span>
+                      <button class="product-pill-btn" data-action="shop-inc" data-id="${item.id}" type="button" aria-label="Добавить">+</button>
+                    </div>
+                  ` : `
+                    <button class="product-plus-btn" data-action="shop-inc" data-id="${item.id}" type="button" aria-label="Добавить в корзину">+</button>
+                  `}
+                </div>
+                <div class="product-price-row">
+                  <span class="product-price-now ${item.oldPrice ? '' : 'regular'}">${fmtMoneyFull(item.price)}</span>
+                  ${item.oldPrice ? `<span class="product-price-old">${fmtMoneyFull(item.oldPrice)}</span>` : ""}
+                </div>
+                <span class="product-sub-pill">Доставка $0 с Kaspi Club</span>
+                <div class="product-name">${item.name}</div>
+                <div class="product-rating"><strong>${item.rating}</strong><span class="star-red">★</span><span>${item.reviews}</span></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <button class="card" style="text-align:left;border:1px solid var(--border-subtle);cursor:pointer;font-family:inherit;width:100%;margin-top:12px;" data-action="go-magnum" type="button">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img class="kaspi-fin-img" src="${ASSET_BASE}icons/png/Magnum.png" alt="Magnum" style="width:40px;height:40px;" />
+            <div style="flex:1;">
+              <div style="font-size:15px;font-weight:700;color:var(--text-primary);">Продукты из Magnum</div>
+              <div class="footnote" style="color:var(--kaspi-green-dark);font-weight:500;">Доставка и сбор $0 с Kaspi Club</div>
+            </div>
+            ${ICONS.chevronRight}
+          </div>
+        </button>
+      </div>
     </div>
 
     ${shopCount > 0 ? `
@@ -878,15 +933,34 @@ function renderScreenMagnum() {
   const count = getCartCount();
   const subtotal = getCartSubtotal();
 
+  const catImg = (file) => `${ASSET_BASE}photos/magnum-category/${file}`;
   const categories = [
-    { id: "all", label: "Все товары", photo: `${ASSET_BASE}photos/tomato.png?v=5` },
-    { id: "discount", label: "Товары со скидками", pink: true },
-    { id: "meat", label: "Мясо и птица", photo: `${ASSET_BASE}photos/meat.png?v=5` },
-    { id: "dairy", label: "Молочные продукты", photo: `${ASSET_BASE}photos/milk.png?v=5` },
-    { id: "produce", label: "Овощи и фрукты", photo: `${ASSET_BASE}photos/banana.png?v=5` },
-    { id: "bakery", label: "Хлеб и выпечка", photo: `${ASSET_BASE}photos/bread.png?v=6` },
-    { id: "grocery", label: "Макароны и крупы", photo: `${ASSET_BASE}photos/pasta.png?v=5` },
-    { id: "drinks", label: "Вода, чай и кофе", photo: `${ASSET_BASE}photos/coffee.png?v=5` }
+    { key: "all", id: "all", label: "Новый год", photo: catImg("new-year.png") },
+    { key: "discount", id: "discount", label: "Товары со скидками", photo: catImg("special-offers.png") },
+    { key: "healthy", id: "produce", label: "Здоровое питание", photo: catImg("healthy-food.png") },
+    { key: "dairy", id: "dairy", label: "Молочные продукты", photo: catImg("dairy-products.png") },
+    { key: "meat", id: "meat", label: "Мясо и птица", photo: catImg("meat-poultry.png") },
+    { key: "produce", id: "produce", label: "Овощи и фрукты", photo: catImg("fruit-vegetables.png") },
+    { key: "fish", id: "meat", label: "Рыба и морепродукты", photo: catImg("fish-seafood.png") },
+    { key: "bakery", id: "bakery", label: "Хлеб и выпечка", photo: catImg("bread-baked-goods.png") },
+    { key: "sausages", id: "meat", label: "Колбасы и сосиски", photo: catImg("sausages-deli-meats.png") },
+    { key: "drinks", id: "drinks", label: "Сок, вода и напитки", photo: catImg("juices-soda-drinks.png") },
+    { key: "sweets", id: "bakery", label: "Сладости и выпечка", photo: catImg("sweets-pastries.png") },
+    { key: "baking", id: "grocery", label: "Все для выпечки", photo: catImg("baking-supplies.png") },
+    { key: "grocery", id: "grocery", label: "Макароны и крупы", photo: catImg("pasta-grains.png") },
+    { key: "oil", id: "grocery", label: "Масло и соусы", photo: catImg("oils-sauces.png") },
+    { key: "sugar", id: "grocery", label: "Сахар, соль и специи", photo: catImg("sugar-salt-spices.png") },
+    { key: "canned", id: "grocery", label: "Консервы и соления", photo: catImg("canned-pickled-foods.png") },
+    { key: "frozen", id: "dairy", label: "Замороженные продукты", photo: catImg("frozen-food.png") },
+    { key: "snacks", id: "grocery", label: "Чипсы, орехи и снэки", photo: catImg("chips-nuts-snacks.png") },
+    { key: "ready", id: "bakery", label: "Готовая еда", photo: catImg("ready-made-meals.png") },
+    { key: "alcohol", id: "drinks", label: "Алкоголь", photo: catImg("alcoholic-drinks.png") },
+    { key: "coffee", id: "drinks", label: "Чай и кофе", photo: catImg("tea-coffee.png") },
+    { key: "kids", id: "all", label: "Детские товары", photo: catImg("kids-products.png") },
+    { key: "cleaning", id: "all", label: "Бытовая химия", photo: catImg("household-cleaning.png") },
+    { key: "home_goods", id: "all", label: "Товары для дома", photo: catImg("household-goods.png") },
+    { key: "beauty", id: "all", label: "Косметика и гигиена", photo: catImg("beauty-personal-care.png") },
+    { key: "pets", id: "all", label: "Товары для животных", photo: catImg("pet-supplies.png") }
   ];
 
   let products = ALL_MAGNUM_PRODUCTS.filter(item => {
@@ -914,7 +988,7 @@ function renderScreenMagnum() {
 
   return `
     <div class="kaspi-home-top">
-      <button class="nav-icon-btn" style="width:32px;height:32px;" data-action="tab-home" type="button" aria-label="Назад">${ICONS.backBlack}</button>
+      <button class="nav-icon-btn" style="width:32px;height:32px;" data-action="go-shop" type="button" aria-label="Назад">${ICONS.backBlack}</button>
       <div class="kaspi-search-pill" style="justify-content:space-between;">
         <span style="display:inline-flex;align-items:center;gap:8px;">${searchSvg}<span>Поиск в Magnum</span></span>
         <span style="color:var(--text-secondary);display:inline-flex;">${camSvg}</span>
@@ -927,7 +1001,7 @@ function renderScreenMagnum() {
       <div class="catalog-top-island" style="display:flex;flex-direction:column;gap:12px;">
         <button style="display:flex;align-items:center;justify-content:space-between;gap:10px;border:none;background:transparent;padding:0;width:100%;text-align:left;cursor:pointer;font-family:inherit;" data-action="go-delivery" type="button">
           <div style="display:flex;align-items:center;gap:10px;">
-            <div class="icon-box" style="width:34px;height:34px;">${ICONS.pin}</div>
+            <span style="display:inline-flex;align-items:center;justify-content:center;color:var(--text-primary);flex-shrink:0;">${ICONS.pin}</span>
             <div>
               <div style="font-size:15px;font-weight:600;color:var(--text-primary);">улица Толе би, 120</div>
               <div class="footnote" style="color:var(--kaspi-green-dark);font-weight:500;">Доставка сегодня с 19:00 до 21:00 · $0 (${left} из 6)</div>
@@ -955,9 +1029,9 @@ function renderScreenMagnum() {
         <!-- 2-Row Horizontal Category Grid -->
         <div class="magnum-cat-grid">
           ${categories.map(c => `
-            <button class="magnum-cat-tile ${state.magnumFilter === c.id ? 'active' : ''}" data-action="set-magnum-filter" data-filter="${c.id}" type="button">
-              <span class="magnum-cat-box ${c.pink ? 'pink' : ''}">
-                ${c.pink ? '%' : `<img src="${c.photo}" alt="${c.label}" />`}
+            <button class="magnum-cat-tile ${(state.magnumCatKey || state.magnumFilter) === c.key ? 'active' : ''}" data-action="set-magnum-filter" data-filter="${c.id}" data-key="${c.key}" type="button">
+              <span class="magnum-cat-box">
+                <img src="${c.photo}" alt="${c.label}" />
               </span>
               <span class="magnum-cat-lbl">${c.label}</span>
             </button>
@@ -3592,6 +3666,7 @@ const handleClick = (e) => {
   switch (actionEl.dataset.action) {
     case "set-magnum-filter": {
       state.magnumFilter = actionEl.dataset.filter || "all";
+      state.magnumCatKey = actionEl.dataset.key || state.magnumFilter;
       render();
       break;
     }
