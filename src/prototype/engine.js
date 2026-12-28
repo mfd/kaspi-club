@@ -1150,6 +1150,13 @@ function renderScreen1(isLimitExhausted = false) {
               <span class="magnum-pill-text">Все 6 доставок использованы · следующие 6 появятся 1 января (в декабре сэкономлено $27.00)</span>
             </div>
           </div>
+        ` : selectedCount === 0 ? `
+          <div class="magnum-delivery-pill neutral">
+            <div class="magnum-pill-left">
+              <span class="magnum-ring empty"></span>
+              <span class="magnum-pill-text">Выберите товары · с Kaspi Club доставка и сбор $0</span>
+            </div>
+          </div>
         ` : `
           <button class="magnum-delivery-pill" data-action="go-delivery" type="button">
             <div class="magnum-pill-left">
