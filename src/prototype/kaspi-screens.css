@@ -4329,12 +4329,17 @@ p,
 
 .magnum-promo-img {
   position: absolute;
-  right: -4px;
-  bottom: -6px;
-  width: 96px;
-  height: 96px;
+  right: -2px;
+  bottom: -4px;
+  width: 98px;
+  height: 98px;
   object-fit: contain;
   pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.phone-screen.theme-dark .magnum-promo-img {
+  mix-blend-mode: normal;
   border-radius: 14px;
 }
 
@@ -4397,11 +4402,16 @@ p,
 }
 
 .magnum-cat-box img {
-  width: 56px;
-  height: 56px;
+  width: 58px;
+  height: 58px;
   object-fit: cover;
   border-radius: 10px;
   pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.phone-screen.theme-dark .magnum-cat-box img {
+  mix-blend-mode: normal;
 }
 
 .magnum-cat-lbl {
