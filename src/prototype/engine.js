@@ -749,7 +749,7 @@ function renderScreenMagnum() {
     { id: "meat", label: "Мясо и птица", photo: `${ASSET_BASE}photos/meat.png?v=5` },
     { id: "dairy", label: "Молочные продукты", photo: `${ASSET_BASE}photos/milk.png?v=5` },
     { id: "produce", label: "Овощи и фрукты", photo: `${ASSET_BASE}photos/banana.png?v=5` },
-    { id: "bakery", label: "Хлеб и выпечка", photo: `${ASSET_BASE}photos/bread.png?v=5` },
+    { id: "bakery", label: "Хлеб и выпечка", photo: `${ASSET_BASE}photos/bread.png?v=6` },
     { id: "grocery", label: "Макароны и крупы", photo: `${ASSET_BASE}photos/pasta.png?v=5` },
     { id: "drinks", label: "Вода, чай и кофе", photo: `${ASSET_BASE}photos/coffee.png?v=5` }
   ];
@@ -813,7 +813,7 @@ function renderScreenMagnum() {
             <span style="font-size:13px;font-weight:700;line-height:1.2;max-width:130px;">Выгода каждый день</span>
             <span class="magnum-promo-red">до −25%</span>
             <span class="magnum-promo-sub">Свежие продукты и бакалея</span>
-            <img class="magnum-promo-img" src="${ASSET_BASE}photos/bread.png?v=5" alt="" />
+            <img class="magnum-promo-img" src="${ASSET_BASE}photos/bread.png?v=6" alt="" />
           </button>
         </div>
 
