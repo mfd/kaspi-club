@@ -3977,8 +3977,7 @@ p,
 }
 
 .eco-srv-pill.used .eco-srv-name {
-  color: var(--kaspi-green-dark);
-  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 .eco-srv-check {
