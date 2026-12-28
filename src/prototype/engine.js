@@ -834,7 +834,7 @@ function renderScreenServices() {
       <div class="kaspi-profile-row">
         <div style="display:flex;align-items:center;gap:12px;">
           <div class="kaspi-avatar-circle">
-            АА
+            <img src="${ASSET_BASE}photos/aliya-avatar.png" alt="Алия А." class="kaspi-avatar-img" />
             <span class="kaspi-avatar-dot">K</span>
           </div>
           <div>
