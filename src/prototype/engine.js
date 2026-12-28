@@ -49,27 +49,27 @@ const ICONS = {
 };
 
 const CART_ITEMS = [
-  { id: "milk", photo: `${ASSET_BASE}photos/milk.png?v=5`, emoji: "🥛", name: "Молоко Parmalat 3,5%, 1 л", unit: "$2.25 / шт", qty: "2 шт", discount: "-15%", oldPrice: 5.30, price: 4.50, rating: "4.9 (840)" },
-  { id: "chicken", photo: `${ASSET_BASE}photos/meat.png?v=5`, emoji: "🍗", name: "Филе куриное охлаждённое", unit: "$8.50 / кг", qty: "1 кг", discount: "-12%", oldPrice: 9.65, price: 8.50, rating: "4.8 (615)" },
-  { id: "tomato", photo: `${ASSET_BASE}photos/tomato.png?v=5`, emoji: "🍅", name: "Томаты черри и огурцы", unit: "$6.00 / кг", qty: "1.2 кг", discount: "-20%", oldPrice: 9.00, price: 7.20, rating: "4.8 (430)" },
-  { id: "bread", photo: `${ASSET_BASE}photos/bread.png?v=5`, emoji: "🥖", name: "Хлеб ремесленный и масло", unit: "$3.80 / набор", qty: "1 шт", discount: null, oldPrice: null, price: 3.80, rating: "4.9 (290)" }
+  { id: "milk", cat: "dairy", photo: `${ASSET_BASE}photos/milk.png?v=5`, emoji: "🥛", name: "Молоко Parmalat 3,5%, 1 л", unit: "$2.25 / шт", qty: "2 шт", discount: "-15%", oldPrice: 5.30, price: 4.50, rating: "4.9 (840)" },
+  { id: "chicken", cat: "meat", photo: `${ASSET_BASE}photos/meat.png?v=5`, emoji: "🍗", name: "Филе куриное охлаждённое", unit: "$8.50 / кг", qty: "1 кг", discount: "-12%", oldPrice: 9.65, price: 8.50, rating: "4.8 (615)" },
+  { id: "tomato", cat: "produce", photo: `${ASSET_BASE}photos/tomato.png?v=5`, emoji: "🍅", name: "Томаты черри и огурцы", unit: "$6.00 / кг", qty: "1.2 кг", discount: "-20%", oldPrice: 9.00, price: 7.20, rating: "4.8 (430)" },
+  { id: "bread", cat: "bakery", photo: `${ASSET_BASE}photos/bread.png?v=5`, emoji: "🥖", name: "Хлеб ремесленный и масло", unit: "$3.80 / набор", qty: "1 шт", discount: null, oldPrice: null, price: 3.80, rating: "4.9 (290)" }
 ];
 
 const MAGNUM_CATALOG_EXTRAS = [
-  { id: "banana", photo: `${ASSET_BASE}photos/banana.png?v=5`, emoji: "🍌", name: "Банан Эквадор 1.3 кг", unit: "$1.80 / кг", qty: "1.3 кг", discount: "-19%", oldPrice: 2.90, price: 2.35, rating: "4.9 (1 441)" },
-  { id: "cucumber", photo: `${ASSET_BASE}photos/cucumber.png?v=5`, emoji: "🥒", name: "Огурцы тепличные Миринда", unit: "$2.10 / кг", qty: "0.5 кг", discount: "-6%", oldPrice: 2.35, price: 2.20, rating: "4.6 (497)" },
-  { id: "lemon", photo: `${ASSET_BASE}photos/lemon.png?v=5`, emoji: "🍋", name: "Лимоны свежие Турция 1 кг", unit: "$3.20 / кг", qty: "1 кг", discount: "-25%", oldPrice: 4.25, price: 3.20, rating: "4.8 (338)" },
-  { id: "cheese", photo: `${ASSET_BASE}photos/cheese.png?v=5`, emoji: "🧀", name: "Сыр творожный Natura 150 г", unit: "$3.10 / шт", qty: "1 шт", discount: "-10%", oldPrice: 3.45, price: 3.10, rating: "4.7 (123)" },
-  { id: "eggs", photo: `${ASSET_BASE}photos/eggs.png?v=5`, emoji: "🥚", name: "Яйца куриные отборные С1, 10 шт", unit: "$2.40 / уп", qty: "10 шт", discount: "-11%", oldPrice: 2.70, price: 2.40, rating: "4.9 (982)" },
-  { id: "apple", photo: `${ASSET_BASE}photos/apple.png?v=5`, emoji: "🍎", name: "Яблоки Ред Делишес свежие, 1 кг", unit: "$2.15 / кг", qty: "1 кг", discount: "-14%", oldPrice: 2.50, price: 2.15, rating: "4.8 (614)" },
-  { id: "yogurt", photo: `${ASSET_BASE}photos/yogurt.png?v=5`, emoji: "🥣", name: "Йогурт греческий натуральный, 250 г", unit: "$1.85 / шт", qty: "1 шт", discount: null, oldPrice: null, price: 1.85, rating: "4.9 (412)" },
-  { id: "pasta", photo: `${ASSET_BASE}photos/pasta.png?v=5`, emoji: "🍝", name: "Спагетти Barilla №5, 500 г", unit: "$1.95 / уп", qty: "500 г", discount: "-15%", oldPrice: 2.30, price: 1.95, rating: "4.9 (1 120)" },
-  { id: "oliveoil", photo: `${ASSET_BASE}photos/oliveoil.png?v=5`, emoji: "🫒", name: "Масло оливковое Extra Virgin, 500 мл", unit: "$6.90 / шт", qty: "500 мл", discount: "-18%", oldPrice: 8.40, price: 6.90, rating: "4.8 (285)" },
-  { id: "water", photo: `${ASSET_BASE}photos/water.png?v=5`, emoji: "💧", name: "Вода минеральная Evian без газа, 1.5 л", unit: "$1.10 / шт", qty: "1.5 л", discount: null, oldPrice: null, price: 1.10, rating: "4.9 (734)" },
-  { id: "orange", photo: `${ASSET_BASE}photos/orange.png?v=5`, emoji: "🍊", name: "Сок апельсиновый и цитрусы, 1 л", unit: "$2.60 / шт", qty: "1 л", discount: "-10%", oldPrice: 2.90, price: 2.60, rating: "4.7 (319)" },
-  { id: "coffee", photo: `${ASSET_BASE}photos/coffee.png?v=5`, emoji: "☕", name: "Кофе молотый Lavazza Crema, 250 г", unit: "$5.40 / уп", qty: "250 г", discount: "-16%", oldPrice: 6.45, price: 5.40, rating: "4.9 (876)" },
-  { id: "rice", photo: `${ASSET_BASE}photos/rice.png?v=5`, emoji: "🍚", name: "Рис Басмати длиннозёрный, 900 г", unit: "$2.80 / уп", qty: "900 г", discount: null, oldPrice: null, price: 2.80, rating: "4.8 (405)" },
-  { id: "tea", photo: `${ASSET_BASE}photos/tea.png?v=5`, emoji: "🍵", name: "Чай листовой ароматный, 100 г", unit: "$2.30 / уп", qty: "100 г", discount: "-12%", oldPrice: 2.60, price: 2.30, rating: "4.8 (528)" }
+  { id: "banana", cat: "produce", photo: `${ASSET_BASE}photos/banana.png?v=5`, emoji: "🍌", name: "Банан Эквадор 1.3 кг", unit: "$1.80 / кг", qty: "1.3 кг", discount: "-19%", oldPrice: 2.90, price: 2.35, rating: "4.9 (1 441)" },
+  { id: "cucumber", cat: "produce", photo: `${ASSET_BASE}photos/cucumber.png?v=5`, emoji: "🥒", name: "Огурцы тепличные Миринда", unit: "$2.10 / кг", qty: "0.5 кг", discount: "-6%", oldPrice: 2.35, price: 2.20, rating: "4.6 (497)" },
+  { id: "lemon", cat: "produce", photo: `${ASSET_BASE}photos/lemon.png?v=5`, emoji: "🍋", name: "Лимоны свежие Турция 1 кг", unit: "$3.20 / кг", qty: "1 кг", discount: "-25%", oldPrice: 4.25, price: 3.20, rating: "4.8 (338)" },
+  { id: "cheese", cat: "dairy", photo: `${ASSET_BASE}photos/cheese.png?v=5`, emoji: "🧀", name: "Сыр творожный Natura 150 г", unit: "$3.10 / шт", qty: "1 шт", discount: "-10%", oldPrice: 3.45, price: 3.10, rating: "4.7 (123)" },
+  { id: "eggs", cat: "dairy", photo: `${ASSET_BASE}photos/eggs.png?v=5`, emoji: "🥚", name: "Яйца куриные отборные С1, 10 шт", unit: "$2.40 / уп", qty: "10 шт", discount: "-11%", oldPrice: 2.70, price: 2.40, rating: "4.9 (982)" },
+  { id: "apple", cat: "produce", photo: `${ASSET_BASE}photos/apple.png?v=5`, emoji: "🍎", name: "Яблоки Ред Делишес свежие, 1 кг", unit: "$2.15 / кг", qty: "1 кг", discount: "-14%", oldPrice: 2.50, price: 2.15, rating: "4.8 (614)" },
+  { id: "yogurt", cat: "dairy", photo: `${ASSET_BASE}photos/yogurt.png?v=5`, emoji: "🥣", name: "Йогурт греческий натуральный, 250 г", unit: "$1.85 / шт", qty: "1 шт", discount: null, oldPrice: null, price: 1.85, rating: "4.9 (412)" },
+  { id: "pasta", cat: "grocery", photo: `${ASSET_BASE}photos/pasta.png?v=5`, emoji: "🍝", name: "Спагетти Barilla №5, 500 г", unit: "$1.95 / уп", qty: "500 г", discount: "-15%", oldPrice: 2.30, price: 1.95, rating: "4.9 (1 120)" },
+  { id: "oliveoil", cat: "grocery", photo: `${ASSET_BASE}photos/oliveoil.png?v=5`, emoji: "🫒", name: "Масло оливковое Extra Virgin, 500 мл", unit: "$6.90 / шт", qty: "500 мл", discount: "-18%", oldPrice: 8.40, price: 6.90, rating: "4.8 (285)" },
+  { id: "water", cat: "drinks", photo: `${ASSET_BASE}photos/water.png?v=5`, emoji: "💧", name: "Вода минеральная Evian без газа, 1.5 л", unit: "$1.10 / шт", qty: "1.5 л", discount: null, oldPrice: null, price: 1.10, rating: "4.9 (734)" },
+  { id: "orange", cat: "drinks", photo: `${ASSET_BASE}photos/orange.png?v=5`, emoji: "🍊", name: "Сок апельсиновый и цитрусы, 1 л", unit: "$2.60 / шт", qty: "1 л", discount: "-10%", oldPrice: 2.90, price: 2.60, rating: "4.7 (319)" },
+  { id: "coffee", cat: "drinks", photo: `${ASSET_BASE}photos/coffee.png?v=5`, emoji: "☕", name: "Кофе молотый Lavazza Crema, 250 г", unit: "$5.40 / уп", qty: "250 г", discount: "-16%", oldPrice: 6.45, price: 5.40, rating: "4.9 (876)" },
+  { id: "rice", cat: "grocery", photo: `${ASSET_BASE}photos/rice.png?v=5`, emoji: "🍚", name: "Рис Басмати длиннозёрный, 900 г", unit: "$2.80 / уп", qty: "900 г", discount: null, oldPrice: null, price: 2.80, rating: "4.8 (405)" },
+  { id: "tea", cat: "drinks", photo: `${ASSET_BASE}photos/tea.png?v=5`, emoji: "🍵", name: "Чай листовой ароматный, 100 г", unit: "$2.30 / уп", qty: "100 г", discount: "-12%", oldPrice: 2.60, price: 2.30, rating: "4.8 (528)" }
 ];
 
 const ALL_MAGNUM_PRODUCTS = [...CART_ITEMS, ...MAGNUM_CATALOG_EXTRAS];
@@ -313,6 +313,8 @@ function createInitialState() {
     theme: "light",
     cart: { milk: 1, chicken: 1, tomato: 1, bread: 1 },
     shopCart: {},
+    magnumFilter: "all",
+    magnumSort: "popular",
     testMode: false
   };
 }
@@ -725,54 +727,136 @@ function renderScreenShop() {
   `;
 }
 
+const MAGNUM_SORT_LABELS = {
+  popular: "Популярные",
+  new: "Новинки",
+  price_asc: "Сначала дешевые",
+  price_desc: "Сначала дорогие",
+  rating: "Высокий рейтинг"
+};
+
 function renderScreenMagnum() {
   const searchSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9E9E9E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
+  const camSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
+  const sortSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 4l-3 3M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></svg>`;
   const left = getDeliveriesLeft();
   const count = getCartCount();
   const subtotal = getCartSubtotal();
+
+  const categories = [
+    { id: "all", label: "Все товары", photo: `${ASSET_BASE}photos/tomato.png?v=5` },
+    { id: "discount", label: "Товары со скидками", pink: true },
+    { id: "meat", label: "Мясо и птица", photo: `${ASSET_BASE}photos/meat.png?v=5` },
+    { id: "dairy", label: "Молочные продукты", photo: `${ASSET_BASE}photos/milk.png?v=5` },
+    { id: "produce", label: "Овощи и фрукты", photo: `${ASSET_BASE}photos/banana.png?v=5` },
+    { id: "bakery", label: "Хлеб и выпечка", photo: `${ASSET_BASE}photos/bread.png?v=5` },
+    { id: "grocery", label: "Макароны и крупы", photo: `${ASSET_BASE}photos/pasta.png?v=5` },
+    { id: "drinks", label: "Вода, чай и кофе", photo: `${ASSET_BASE}photos/coffee.png?v=5` }
+  ];
+
+  let products = ALL_MAGNUM_PRODUCTS.filter(item => {
+    if (state.magnumFilter === "all") return true;
+    if (state.magnumFilter === "discount") return Boolean(item.discount);
+    return item.cat === state.magnumFilter;
+  });
+
+  products = [...products].sort((a, b) => {
+    if (state.magnumSort === "price_asc") return a.price - b.price;
+    if (state.magnumSort === "price_desc") return b.price - a.price;
+    if (state.magnumSort === "rating") return parseFloat(b.rating) - parseFloat(a.rating);
+    if (state.magnumSort === "new") return b.id.localeCompare(a.id);
+    return 0;
+  });
+
+  const filterChips = [
+    { id: "all", label: "Все" },
+    { id: "discount", label: "Со скидкой" },
+    { id: "produce", label: "Овощи и фрукты" },
+    { id: "dairy", label: "Молочное" },
+    { id: "grocery", label: "Бакалея" },
+    { id: "drinks", label: "Напитки" }
+  ];
+
   return `
     <div class="kaspi-home-top">
       <button class="nav-icon-btn" style="width:32px;height:32px;" data-action="tab-home" type="button" aria-label="Назад">${ICONS.backBlack}</button>
-      <div class="kaspi-search-pill">
-        ${searchSvg}
-        <span>Поиск в Magnum</span>
+      <div class="kaspi-search-pill" style="justify-content:space-between;">
+        <span style="display:inline-flex;align-items:center;gap:8px;">${searchSvg}<span>Поиск в Magnum</span></span>
+        <span style="color:var(--text-secondary);display:inline-flex;">${camSvg}</span>
       </div>
+      <button class="magnum-close-circle" data-action="tab-home" type="button" aria-label="Закрыть">✕</button>
     </div>
 
     <div class="scroll-area has-cart-dock" style="padding-top:0;gap:8px;">
-      <!-- Top White Island: Address & subscription delivery header (IMG_1080 surface hierarchy) -->
-      <div class="catalog-top-island">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+      <!-- Top White Island: Address + Promo Carousel + 2-Row Categories -->
+      <div class="catalog-top-island" style="display:flex;flex-direction:column;gap:12px;">
+        <button style="display:flex;align-items:center;justify-content:space-between;gap:10px;border:none;background:transparent;padding:0;width:100%;text-align:left;cursor:pointer;font-family:inherit;" data-action="go-delivery" type="button">
           <div style="display:flex;align-items:center;gap:10px;">
             <div class="icon-box" style="width:34px;height:34px;">${ICONS.pin}</div>
             <div>
-              <div style="font-size:14.5px;font-weight:600;color:var(--text-primary);">Толе би, 120</div>
-              <div class="footnote" style="color:var(--kaspi-green-dark);font-weight:500;">Сегодня 19:00–21:00 · $0 с Kaspi Club (${left} из 6)</div>
+              <div style="font-size:15px;font-weight:600;color:var(--text-primary);">улица Толе би, 120</div>
+              <div class="footnote" style="color:var(--kaspi-green-dark);font-weight:500;">Доставка сегодня с 19:00 до 21:00 · $0 (${left} из 6)</div>
             </div>
           </div>
           ${ICONS.chevronRight}
+        </button>
+
+        <!-- Horizontal Promo Banners -->
+        <div class="magnum-promo-rail">
+          <button class="magnum-promo-card club" data-action="go-sub" type="button">
+            <span class="magnum-promo-brand">magnum</span>
+            <span class="magnum-promo-yellow">$0 доставка · 0% сбор</span>
+            <span class="magnum-promo-sub">с Kaspi Club · осталось ${left} из 6</span>
+            <img class="magnum-promo-img" src="${ASSET_BASE}photos/tomato.png?v=5" alt="" />
+          </button>
+          <button class="magnum-promo-card sale" data-action="set-magnum-filter" data-filter="discount" type="button">
+            <span style="font-size:13px;font-weight:700;line-height:1.2;max-width:130px;">Выгода каждый день</span>
+            <span class="magnum-promo-red">до −25%</span>
+            <span class="magnum-promo-sub">Свежие продукты и бакалея</span>
+            <img class="magnum-promo-img" src="${ASSET_BASE}photos/bread.png?v=5" alt="" />
+          </button>
+        </div>
+
+        <!-- 2-Row Horizontal Category Grid -->
+        <div class="magnum-cat-grid">
+          ${categories.map(c => `
+            <button class="magnum-cat-tile ${state.magnumFilter === c.id ? 'active' : ''}" data-action="set-magnum-filter" data-filter="${c.id}" type="button">
+              <span class="magnum-cat-box ${c.pink ? 'pink' : ''}">
+                ${c.pink ? '%' : `<img src="${c.photo}" alt="${c.label}" />`}
+              </span>
+              <span class="magnum-cat-lbl">${c.label}</span>
+            </button>
+          `).join("")}
         </div>
       </div>
 
-      <!-- Bottom White Island: Gray filter chips on WHITE + clean 2-col product grid (IMG_1080!) -->
+      <!-- Bottom White Island: Sort + Filter Chips + Clean 2-col Kaspi Product Grid -->
       <div class="catalog-main-island">
         <div class="catalog-filters">
-          <span class="catalog-chip green">$0 с Kaspi Club</span>
-          <span class="catalog-chip">Скидки</span>
-          <span class="catalog-chip">Овощи и фрукты</span>
-          <span class="catalog-chip">Молочное</span>
+          <button class="catalog-chip sort-btn" data-action="open-sort-sheet" type="button">
+            ${sortSvg}
+            <span>${MAGNUM_SORT_LABELS[state.magnumSort] || "Популярные"}</span>
+          </button>
+          ${filterChips.map(ch => `
+            <button class="catalog-chip ${state.magnumFilter === ch.id ? 'active' : ''}" data-action="set-magnum-filter" data-filter="${ch.id}" type="button">
+              ${ch.label}
+            </button>
+          `).join("")}
+        </div>
+
+        <div style="font-size:18px;font-weight:700;color:var(--text-primary);margin:2px 0 10px;">
+          Вас могут заинтересовать
         </div>
 
         <div class="product-grid">
-          ${ALL_MAGNUM_PRODUCTS.map(item => {
+          ${products.map(item => {
             const qty = state.cart[item.id] || 0;
             const [rScore, ...rRest] = item.rating.split(" ");
             const rCount = rRest.join("\u00A0");
             return `
-              <div class="product-card">
+              <div class="product-card magnum-card-clean">
                 <div class="product-media">
                   <img src="${item.photo}" alt="${item.name}" />
-                  <button class="product-fav-btn" data-action="tab-noop" type="button" aria-label="Избранное">${ICONS.shopHeart}</button>
                   ${item.discount ? `<span class="product-disc-tag">${item.discount}</span>` : ""}
                   ${qty > 0 ? `
                     <div class="product-in-cart-pill">
@@ -788,7 +872,6 @@ function renderScreenMagnum() {
                   <span class="product-price-now ${item.oldPrice ? '' : 'regular'}">${fmtMoneyFull(item.price)}</span>
                   ${item.oldPrice ? `<span class="product-price-old">${fmtMoneyFull(item.oldPrice)}</span>` : ""}
                 </div>
-                <span class="product-sub-pill">Доставка $0 с Kaspi Club</span>
                 <div class="product-name">${item.name}</div>
                 <div class="product-rating"><strong>${rScore}</strong><span class="star-red">★</span><span>${rCount || ""}</span></div>
               </div>
@@ -799,7 +882,6 @@ function renderScreenMagnum() {
     </div>
 
     ${count > 0 ? `
-      <!-- Floating Blue Cart Bar -> S1 -->
       <div class="cart-floating-wrap">
         <button class="cart-blue-bar" data-action="go-cart" type="button">
           <div class="cart-bar-left">
@@ -2841,6 +2923,24 @@ function renderScreenEdgeDDone() {
    AUTHENTIC KASPI BOTTOM SHEETS (IMG_1076 + IMG_1100!)
    ========================================================= */
 
+function renderSortSheet() {
+  return `
+    <div class="sheet-grabber"></div>
+    <div class="sheet-header">
+      <h3>Сортировка</h3>
+      <button class="sheet-close" data-action="close-sheet" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="kaspi-sort-list">
+      ${Object.entries(MAGNUM_SORT_LABELS).map(([id, label]) => `
+        <button class="kaspi-sort-row ${state.magnumSort === id ? 'selected' : ''}" data-action="pick-magnum-sort" data-sort="${id}" type="button">
+          <span class="kaspi-radio-ring" aria-hidden="true"></span>
+          <span>${label}</span>
+        </button>
+      `).join("")}
+    </div>
+  `;
+}
+
 function renderConflictSheet() {
   const chosen = SLOTS[state.draftSlot];
   return `
@@ -3158,6 +3258,10 @@ function render() {
     $bottomSheet.innerHTML = renderPaymentSheet();
     typografDom($bottomSheet);
     $sheetBackdrop.hidden = false;
+  } else if (state.sheet === "sort") {
+    $bottomSheet.innerHTML = renderSortSheet();
+    typografDom($bottomSheet);
+    $sheetBackdrop.hidden = false;
   } else {
     $sheetBackdrop.hidden = true;
     $bottomSheet.innerHTML = "";
@@ -3285,6 +3389,22 @@ const handleClick = (e) => {
   if (!actionEl) return;
 
   switch (actionEl.dataset.action) {
+    case "set-magnum-filter": {
+      state.magnumFilter = actionEl.dataset.filter || "all";
+      render();
+      break;
+    }
+    case "open-sort-sheet": {
+      state.sheet = "sort";
+      render();
+      break;
+    }
+    case "pick-magnum-sort": {
+      state.magnumSort = actionEl.dataset.sort || "popular";
+      state.sheet = null;
+      render();
+      break;
+    }
     case "clear-cart": {
       state.cart = {};
       render();
@@ -3599,7 +3719,7 @@ const handleClick = (e) => {
     }
   }
 
-  const RAIL_SELECTOR = ".home-product-rail, .thumb-strip, .slot-tiles-grid, .catalog-filters";
+  const RAIL_SELECTOR = ".home-product-rail, .thumb-strip, .slot-tiles-grid, .catalog-filters, .magnum-promo-rail, .magnum-cat-grid";
   let dragRail = null;
   let dragStartX = 0;
   let dragScrollLeft = 0;
