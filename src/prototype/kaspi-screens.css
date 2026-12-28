@@ -3766,13 +3766,14 @@ p,
   padding: 14px 12px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .club-benefit-ico {
   width: 36px;
   height: 36px;
   border-radius: 10px;
+  margin-bottom: 4px;
   background: var(--surface-subtle);
   display: inline-flex;
   align-items: center;
