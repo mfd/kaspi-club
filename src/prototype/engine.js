@@ -756,7 +756,8 @@ function renderScreenMagnum() {
         <div class="product-grid">
           ${ALL_MAGNUM_PRODUCTS.map(item => {
             const qty = state.cart[item.id] || 0;
-            const [rScore, rCount] = item.rating.split(" ");
+            const [rScore, ...rRest] = item.rating.split(" ");
+            const rCount = rRest.join("\u00A0");
             return `
               <div class="product-card">
                 <div class="product-media">
