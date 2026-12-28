@@ -142,7 +142,8 @@ html, body {
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px 16px;
+  gap: 12px 16px;
+  margin: 0 -16px;
 }
 
 @media (max-width: 900px) {
@@ -165,7 +166,6 @@ html, body {
   flex-direction: column;
   gap: 6px;
   padding: 14px 16px;
-  margin: 0 -16px;
   border-radius: 12px;
   text-decoration: none;
   color: inherit;
