@@ -2785,7 +2785,7 @@ function renderConflictSheet() {
     <div class="sheet-grabber"></div>
     <div class="sheet-header">
       <h3>Интервал 19:00–21:00 уже занят</h3>
-      <button class="sheet-close red" data-action="close-sheet" type="button" aria-label="Закрыть">✕</button>
+      <button class="sheet-close" data-action="close-sheet" type="button" aria-label="Закрыть">✕</button>
     </div>
 
     <div class="footnote">
