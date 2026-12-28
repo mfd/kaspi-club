@@ -49,27 +49,27 @@ const ICONS = {
 };
 
 const CART_ITEMS = [
-  { id: "milk", photo: `${ASSET_BASE}photos/milk.png?v=3`, emoji: "🥛", name: "Молоко Parmalat 3,5%, 1 л", unit: "$2.25 / шт", qty: "2 шт", discount: "-15%", oldPrice: 5.30, price: 4.50, rating: "4.9 (840)" },
-  { id: "chicken", photo: `${ASSET_BASE}photos/meat.png?v=3`, emoji: "🍗", name: "Филе куриное охлаждённое", unit: "$8.50 / кг", qty: "1 кг", discount: "-12%", oldPrice: 9.65, price: 8.50, rating: "4.8 (615)" },
-  { id: "tomato", photo: `${ASSET_BASE}photos/tomato.png?v=3`, emoji: "🍅", name: "Томаты черри и огурцы", unit: "$6.00 / кг", qty: "1.2 кг", discount: "-20%", oldPrice: 9.00, price: 7.20, rating: "4.8 (430)" },
-  { id: "bread", photo: `${ASSET_BASE}photos/bread.png?v=3`, emoji: "🥖", name: "Хлеб ремесленный и масло", unit: "$3.80 / набор", qty: "1 шт", discount: null, oldPrice: null, price: 3.80, rating: "4.9 (290)" }
+  { id: "milk", photo: `${ASSET_BASE}photos/milk.png?v=4`, emoji: "🥛", name: "Молоко Parmalat 3,5%, 1 л", unit: "$2.25 / шт", qty: "2 шт", discount: "-15%", oldPrice: 5.30, price: 4.50, rating: "4.9 (840)" },
+  { id: "chicken", photo: `${ASSET_BASE}photos/meat.png?v=4`, emoji: "🍗", name: "Филе куриное охлаждённое", unit: "$8.50 / кг", qty: "1 кг", discount: "-12%", oldPrice: 9.65, price: 8.50, rating: "4.8 (615)" },
+  { id: "tomato", photo: `${ASSET_BASE}photos/tomato.png?v=4`, emoji: "🍅", name: "Томаты черри и огурцы", unit: "$6.00 / кг", qty: "1.2 кг", discount: "-20%", oldPrice: 9.00, price: 7.20, rating: "4.8 (430)" },
+  { id: "bread", photo: `${ASSET_BASE}photos/bread.png?v=4`, emoji: "🥖", name: "Хлеб ремесленный и масло", unit: "$3.80 / набор", qty: "1 шт", discount: null, oldPrice: null, price: 3.80, rating: "4.9 (290)" }
 ];
 
 const MAGNUM_CATALOG_EXTRAS = [
-  { id: "banana", photo: `${ASSET_BASE}photos/banana.png?v=3`, emoji: "🍌", name: "Банан Эквадор 1.3 кг", unit: "$1.80 / кг", qty: "1.3 кг", discount: "-19%", oldPrice: 2.90, price: 2.35, rating: "4.9 (1 441)" },
-  { id: "cucumber", photo: `${ASSET_BASE}photos/cucumber.png?v=3`, emoji: "🥒", name: "Огурцы тепличные Миринда", unit: "$2.10 / кг", qty: "0.5 кг", discount: "-6%", oldPrice: 2.35, price: 2.20, rating: "4.6 (497)" },
-  { id: "lemon", photo: `${ASSET_BASE}photos/lemon.png?v=3`, emoji: "🍋", name: "Лимоны свежие Турция 1 кг", unit: "$3.20 / кг", qty: "1 кг", discount: "-25%", oldPrice: 4.25, price: 3.20, rating: "4.8 (338)" },
-  { id: "cheese", photo: `${ASSET_BASE}photos/cheese.png?v=3`, emoji: "🧀", name: "Сыр творожный Natura 150 г", unit: "$3.10 / шт", qty: "1 шт", discount: "-10%", oldPrice: 3.45, price: 3.10, rating: "4.7 (123)" },
-  { id: "eggs", photo: `${ASSET_BASE}photos/eggs.png?v=3`, emoji: "🥚", name: "Яйца куриные отборные С1, 10 шт", unit: "$2.40 / уп", qty: "10 шт", discount: "-11%", oldPrice: 2.70, price: 2.40, rating: "4.9 (982)" },
-  { id: "apple", photo: `${ASSET_BASE}photos/apple.png?v=3`, emoji: "🍎", name: "Яблоки Ред Делишес свежие, 1 кг", unit: "$2.15 / кг", qty: "1 кг", discount: "-14%", oldPrice: 2.50, price: 2.15, rating: "4.8 (614)" },
-  { id: "yogurt", photo: `${ASSET_BASE}photos/yogurt.png?v=3`, emoji: "🥣", name: "Йогурт греческий натуральный, 250 г", unit: "$1.85 / шт", qty: "1 шт", discount: null, oldPrice: null, price: 1.85, rating: "4.9 (412)" },
-  { id: "pasta", photo: `${ASSET_BASE}photos/pasta.png?v=3`, emoji: "🍝", name: "Спагетти Barilla №5, 500 г", unit: "$1.95 / уп", qty: "500 г", discount: "-15%", oldPrice: 2.30, price: 1.95, rating: "4.9 (1 120)" },
-  { id: "oliveoil", photo: `${ASSET_BASE}photos/oliveoil.png?v=3`, emoji: "🫒", name: "Масло оливковое Extra Virgin, 500 мл", unit: "$6.90 / шт", qty: "500 мл", discount: "-18%", oldPrice: 8.40, price: 6.90, rating: "4.8 (285)" },
-  { id: "water", photo: `${ASSET_BASE}photos/water.png?v=3`, emoji: "💧", name: "Вода минеральная Evian без газа, 1.5 л", unit: "$1.10 / шт", qty: "1.5 л", discount: null, oldPrice: null, price: 1.10, rating: "4.9 (734)" },
-  { id: "orange", photo: `${ASSET_BASE}photos/orange.png?v=3`, emoji: "🍊", name: "Сок апельсиновый и цитрусы, 1 л", unit: "$2.60 / шт", qty: "1 л", discount: "-10%", oldPrice: 2.90, price: 2.60, rating: "4.7 (319)" },
-  { id: "coffee", photo: `${ASSET_BASE}photos/coffee.png?v=3`, emoji: "☕", name: "Кофе молотый Lavazza Crema, 250 г", unit: "$5.40 / уп", qty: "250 г", discount: "-16%", oldPrice: 6.45, price: 5.40, rating: "4.9 (876)" },
-  { id: "rice", photo: `${ASSET_BASE}photos/rice.png?v=3`, emoji: "🍚", name: "Рис Басмати длиннозёрный, 900 г", unit: "$2.80 / уп", qty: "900 г", discount: null, oldPrice: null, price: 2.80, rating: "4.8 (405)" },
-  { id: "tea", photo: `${ASSET_BASE}photos/tea.png?v=3`, emoji: "🍵", name: "Чай листовой ароматный, 100 г", unit: "$2.30 / уп", qty: "100 г", discount: "-12%", oldPrice: 2.60, price: 2.30, rating: "4.8 (528)" }
+  { id: "banana", photo: `${ASSET_BASE}photos/banana.png?v=4`, emoji: "🍌", name: "Банан Эквадор 1.3 кг", unit: "$1.80 / кг", qty: "1.3 кг", discount: "-19%", oldPrice: 2.90, price: 2.35, rating: "4.9 (1 441)" },
+  { id: "cucumber", photo: `${ASSET_BASE}photos/cucumber.png?v=4`, emoji: "🥒", name: "Огурцы тепличные Миринда", unit: "$2.10 / кг", qty: "0.5 кг", discount: "-6%", oldPrice: 2.35, price: 2.20, rating: "4.6 (497)" },
+  { id: "lemon", photo: `${ASSET_BASE}photos/lemon.png?v=4`, emoji: "🍋", name: "Лимоны свежие Турция 1 кг", unit: "$3.20 / кг", qty: "1 кг", discount: "-25%", oldPrice: 4.25, price: 3.20, rating: "4.8 (338)" },
+  { id: "cheese", photo: `${ASSET_BASE}photos/cheese.png?v=4`, emoji: "🧀", name: "Сыр творожный Natura 150 г", unit: "$3.10 / шт", qty: "1 шт", discount: "-10%", oldPrice: 3.45, price: 3.10, rating: "4.7 (123)" },
+  { id: "eggs", photo: `${ASSET_BASE}photos/eggs.png?v=4`, emoji: "🥚", name: "Яйца куриные отборные С1, 10 шт", unit: "$2.40 / уп", qty: "10 шт", discount: "-11%", oldPrice: 2.70, price: 2.40, rating: "4.9 (982)" },
+  { id: "apple", photo: `${ASSET_BASE}photos/apple.png?v=4`, emoji: "🍎", name: "Яблоки Ред Делишес свежие, 1 кг", unit: "$2.15 / кг", qty: "1 кг", discount: "-14%", oldPrice: 2.50, price: 2.15, rating: "4.8 (614)" },
+  { id: "yogurt", photo: `${ASSET_BASE}photos/yogurt.png?v=4`, emoji: "🥣", name: "Йогурт греческий натуральный, 250 г", unit: "$1.85 / шт", qty: "1 шт", discount: null, oldPrice: null, price: 1.85, rating: "4.9 (412)" },
+  { id: "pasta", photo: `${ASSET_BASE}photos/pasta.png?v=4`, emoji: "🍝", name: "Спагетти Barilla №5, 500 г", unit: "$1.95 / уп", qty: "500 г", discount: "-15%", oldPrice: 2.30, price: 1.95, rating: "4.9 (1 120)" },
+  { id: "oliveoil", photo: `${ASSET_BASE}photos/oliveoil.png?v=4`, emoji: "🫒", name: "Масло оливковое Extra Virgin, 500 мл", unit: "$6.90 / шт", qty: "500 мл", discount: "-18%", oldPrice: 8.40, price: 6.90, rating: "4.8 (285)" },
+  { id: "water", photo: `${ASSET_BASE}photos/water.png?v=4`, emoji: "💧", name: "Вода минеральная Evian без газа, 1.5 л", unit: "$1.10 / шт", qty: "1.5 л", discount: null, oldPrice: null, price: 1.10, rating: "4.9 (734)" },
+  { id: "orange", photo: `${ASSET_BASE}photos/orange.png?v=4`, emoji: "🍊", name: "Сок апельсиновый и цитрусы, 1 л", unit: "$2.60 / шт", qty: "1 л", discount: "-10%", oldPrice: 2.90, price: 2.60, rating: "4.7 (319)" },
+  { id: "coffee", photo: `${ASSET_BASE}photos/coffee.png?v=4`, emoji: "☕", name: "Кофе молотый Lavazza Crema, 250 г", unit: "$5.40 / уп", qty: "250 г", discount: "-16%", oldPrice: 6.45, price: 5.40, rating: "4.9 (876)" },
+  { id: "rice", photo: `${ASSET_BASE}photos/rice.png?v=4`, emoji: "🍚", name: "Рис Басмати длиннозёрный, 900 г", unit: "$2.80 / уп", qty: "900 г", discount: null, oldPrice: null, price: 2.80, rating: "4.8 (405)" },
+  { id: "tea", photo: `${ASSET_BASE}photos/tea.png?v=4`, emoji: "🍵", name: "Чай листовой ароматный, 100 г", unit: "$2.30 / уп", qty: "100 г", discount: "-12%", oldPrice: 2.60, price: 2.30, rating: "4.8 (528)" }
 ];
 
 const ALL_MAGNUM_PRODUCTS = [...CART_ITEMS, ...MAGNUM_CATALOG_EXTRAS];
@@ -628,8 +628,8 @@ function renderScreenHome() {
 function renderScreenShop() {
   const searchSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9E9E9E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
   const shopProducts = [
-    { id: "sony", photo: `${ASSET_BASE}photos/headphones.png?v=3`, name: "Наушники Sony WH-CH520", price: 49.00, oldPrice: 58.00, tag: "-15%", tagColor: "", rating: "4.9", reviews: "(1 240)" },
-    { id: "macbook", photo: `${ASSET_BASE}photos/macbook.png?v=3`, name: "Apple MacBook Air 13 M4 / 16 ГБ", price: 1190.00, oldPrice: null, tag: "3% Б", tagColor: "var(--kaspi-green)", rating: "5.0", reviews: "(58)" }
+    { id: "sony", photo: `${ASSET_BASE}photos/headphones.png?v=4`, name: "Наушники Sony WH-CH520", price: 49.00, oldPrice: 58.00, tag: "-15%", tagColor: "", rating: "4.9", reviews: "(1 240)" },
+    { id: "macbook", photo: `${ASSET_BASE}photos/macbook.png?v=4`, name: "Apple MacBook Air 13 M4 / 16 ГБ", price: 1190.00, oldPrice: null, tag: "3% Б", tagColor: "var(--kaspi-green)", rating: "5.0", reviews: "(58)" }
   ];
   const shopCount = Object.values(state.shopCart || {}).reduce((a, b) => a + (b || 0), 0);
   const shopTotal = shopProducts.reduce((sum, p) => sum + p.price * ((state.shopCart && state.shopCart[p.id]) || 0), 0);
@@ -1535,7 +1535,7 @@ function renderScreenOrders() {
           <span class="badge badge-green">Доставлен 12 дек</span>
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
-          <div class="checkout-thumb"><img src="${ASSET_BASE}photos/headphones.png?v=3" alt="Sony WH-CH520" /></div>
+          <div class="checkout-thumb"><img src="${ASSET_BASE}photos/headphones.png?v=4" alt="Sony WH-CH520" /></div>
           <div style="flex:1;min-width:0;">
             <div style="font-size:14px;font-weight:500;color:var(--text-primary);">Наушники Sony WH-CH520</div>
             <div class="footnote">$49.00 · <span style="color:var(--kaspi-green-dark);font-weight:600;">−$4.50 с Kaspi Club</span></div>
@@ -1551,7 +1551,7 @@ function renderScreenOrders() {
           <span class="badge badge-gray">Доставлен 04 дек</span>
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
-          <div class="checkout-thumb"><img src="${ASSET_BASE}photos/macbook.png?v=3" alt="Apple" /></div>
+          <div class="checkout-thumb"><img src="${ASSET_BASE}photos/macbook.png?v=4" alt="Apple" /></div>
           <div style="flex:1;min-width:0;">
             <div style="font-size:14px;font-weight:500;color:var(--text-primary);">Аксессуары Apple · 1 товар</div>
             <div class="footnote">$29.00 · <span style="color:var(--kaspi-green-dark);font-weight:600;">−$4.50 с Kaspi Club</span></div>

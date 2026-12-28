@@ -418,11 +418,6 @@ p,
 .phone-screen.theme-dark .kaspi-search-pill,
 .phone-screen.theme-dark .kaspi-gray-note,
 .phone-screen.theme-dark .slot-tile:not(.active),
-.phone-screen.theme-dark .mini-prod-box,
-.phone-screen.theme-dark .product-media,
-.phone-screen.theme-dark .catalog-main-island .product-media,
-.phone-screen.theme-dark .magnum-thumb,
-.phone-screen.theme-dark .checkout-thumb,
 .phone-screen.theme-dark .filter-chip:not(.active),
 .phone-screen.theme-dark .qty-stepper,
 .phone-screen.theme-dark .stepper-qty,
@@ -434,6 +429,14 @@ p,
 .phone-screen.theme-dark .saved-celebration-kicker {
   background: #282828;
   color: #FAFAFA;
+}
+
+.phone-screen.theme-dark .mini-prod-box,
+.phone-screen.theme-dark .product-media,
+.phone-screen.theme-dark .catalog-main-island .product-media,
+.phone-screen.theme-dark .magnum-thumb,
+.phone-screen.theme-dark .checkout-thumb {
+  background: #FFFFFF;
 }
 
 .phone-screen.theme-dark .saved-celebration {
