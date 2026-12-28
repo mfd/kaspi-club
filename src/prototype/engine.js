@@ -850,15 +850,15 @@ function renderScreenServices() {
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
           <div style="flex:1;min-width:0;">
             <div style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:4px;">Kaspi Club</div>
-            <div class="footnote">
-              Активна до 1 января · $10/мес · осталось ${left} из 6 бесплатных доставок
+            <div class="footnote" style="line-height:1.4;">
+              Активна до 1 января · $10/мес<br/>осталось ${left} из 6 бесплатных доставок
             </div>
           </div>
           <img class="kaspi-3d-art sm" src="${ASSET_BASE}photos/3d/06-honest-shield.png" alt="" />
         </div>
-        <div class="kaspi-benefit-bar">
+        <div class="kaspi-benefit-bar" style="padding:8px 10px;">
           <span class="kaspi-green-pill">${fmtMoneyFull(saved)}</span>
-          <span class="kaspi-benefit-text">экономия за декабрь · открыть детализацию</span>
+          <span class="kaspi-benefit-text" style="font-size:11.5px;font-weight:500;line-height:1.25;">экономия за декабрь ·<br/>открыть детализацию</span>
         </div>
       </button>
 
