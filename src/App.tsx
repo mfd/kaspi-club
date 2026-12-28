@@ -13,7 +13,7 @@ export const App: React.FC = () => {
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/" element={<CatalogPage theme={theme} onThemeChange={setTheme} />} />
-        <Route path="/screens/:slug" element={<ScreenPage theme={theme} />} />
+        <Route path="/screens/:slug" element={<ScreenPage theme={theme} onThemeChange={setTheme} />} />
         <Route path="/device" element={<DevicePage theme={theme} onThemeChange={setTheme} />} />
         <Route path="/demo" element={<DemoPage theme={theme} onThemeChange={setTheme} />} />
         <Route path="/kit" element={<KitPage />} />
