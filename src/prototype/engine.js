@@ -996,9 +996,33 @@ function renderScreen0() {
 
 /* Screen 1: Authentic Kaspi Magnum Cart (IMG_1082!) */
 function renderScreen1(isLimitExhausted = false) {
+  const count = getCartCount();
   const subtotal = getCartSubtotal(); // 24.00
   const deliveriesLeft = isLimitExhausted ? 0 : Math.max(0, state.maxDeliveries - state.deliveriesUsed);
   const slot = isLimitExhausted ? SLOTS.express : SLOTS[state.selectedSlot];
+
+  if (count === 0) {
+    return `
+      <header class="kaspi-navbar bordered">
+        <button class="nav-icon-btn" data-action="go-magnum" type="button" aria-label="Назад">${ICONS.backBlack}</button>
+        <div class="nav-title">Корзина</div>
+        <div></div>
+      </header>
+
+      <div class="scroll-area has-tabbar" style="justify-content:center;">
+        <div class="status-hero" style="padding:28px 20px;">
+          <img class="status-hero-3d" src="${ASSET_BASE}photos/3d/02-services-bag.png" alt="" />
+          <h2>В корзине пока пусто</h2>
+          <p>Добавьте продукты на витрине Magnum — с Kaspi Club доставка и сервисный сбор будут $0.</p>
+          <button class="btn btn-primary" style="margin-top:8px;" data-action="go-magnum" type="button">
+            Перейти в Magnum
+          </button>
+        </div>
+      </div>
+
+      ${renderShopTabBar("cart", 0)}
+    `;
+  }
 
   return `
     <header class="kaspi-navbar">
@@ -1012,7 +1036,7 @@ function renderScreen1(isLimitExhausted = false) {
         <span class="kaspi-checkbox">${ICONS.checkSm}</span>
         <span>Выбрать все</span>
       </div>
-      <button class="link-btn" data-action="tab-noop" type="button">Удалить выбранные</button>
+      <button class="link-btn" data-action="clear-cart" type="button">Удалить выбранные</button>
     </div>
 
     <div class="scroll-area has-cart-dock">
@@ -2160,9 +2184,33 @@ function renderScreenRHome() {
 }
 
 function renderScreenR0() {
+  const count = getCartCount();
   const items = getActiveCartItems();
   const subtotal = getCartSubtotal(); // 24.00
   const totalNoSub = subtotal + 4.50; // 28.50
+
+  if (count === 0) {
+    return `
+      <header class="kaspi-navbar bordered">
+        <button class="nav-icon-btn" data-action="go-r-home" type="button" aria-label="Назад">${ICONS.backBlack}</button>
+        <div class="nav-title">Корзина</div>
+        <div></div>
+      </header>
+
+      <div class="scroll-area has-tabbar" style="justify-content:center;">
+        <div class="status-hero" style="padding:28px 20px;">
+          <img class="status-hero-3d" src="${ASSET_BASE}photos/3d/02-services-bag.png" alt="" />
+          <h2>В корзине пока пусто</h2>
+          <p>Добавьте продукты на витрине Magnum, чтобы оформить разовый заказ или сравнить с Kaspi Club.</p>
+          <button class="btn btn-primary" style="margin-top:8px;" data-action="go-magnum" type="button">
+            Перейти в Magnum
+          </button>
+        </div>
+      </div>
+
+      ${renderShopTabBar("cart", 0)}
+    `;
+  }
 
   return `
     <header class="kaspi-navbar bordered">
@@ -3237,6 +3285,11 @@ const handleClick = (e) => {
   if (!actionEl) return;
 
   switch (actionEl.dataset.action) {
+    case "clear-cart": {
+      state.cart = {};
+      render();
+      break;
+    }
     case "cart-inc": {
       const pid = actionEl.dataset.id;
       if (pid) {
