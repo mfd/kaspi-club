@@ -1857,14 +1857,14 @@ function renderScreen7(isLowValue = false) {
       <div class="section-heading">Что входит в Kaspi Club · $10/мес</div>
       <div class="club-benefits-grid">
         <div class="club-benefit-tile">
-          <div class="club-benefit-ico" style="background:var(--kaspi-green-tint);">
+          <div class="club-benefit-ico">
             <img src="${ASSET_BASE}photos/3d/01-delivery-box.png" alt="" />
           </div>
           <div class="club-benefit-title">$0 доставка</div>
           <div class="club-benefit-desc">6 бесплатных доставок в месяц в 2-часовых интервалах</div>
         </div>
         <div class="club-benefit-tile">
-          <div class="club-benefit-ico" style="background:var(--kaspi-green-tint);">
+          <div class="club-benefit-ico">
             <img src="${ASSET_BASE}photos/3d/01-doc-check.png" alt="" />
           </div>
           <div class="club-benefit-title">0% сервисный сбор</div>
@@ -1878,7 +1878,7 @@ function renderScreen7(isLowValue = false) {
           <div class="club-benefit-desc">Магазин, Magnum, Аптека, Рестораны и Зоотовары</div>
         </div>
         <div class="club-benefit-tile">
-          <div class="club-benefit-ico" style="background:var(--kaspi-blue-tint);">
+          <div class="club-benefit-ico">
             <img src="${ASSET_BASE}photos/3d/06-honest-shield.png" alt="" />
           </div>
           <div class="club-benefit-title">Честный контроль</div>

@@ -3773,7 +3773,7 @@ p,
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: var(--kaspi-red-tint);
+  background: var(--surface-subtle);
   display: inline-flex;
   align-items: center;
   justify-content: center;
