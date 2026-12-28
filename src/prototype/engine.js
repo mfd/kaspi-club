@@ -893,7 +893,7 @@ function renderScreenServices() {
 function renderScreen0() {
   return `
     <header class="kaspi-navbar bordered">
-      <div></div>
+      <button class="nav-icon-btn" data-action="go-orders" type="button" aria-label="Назад">${ICONS.backBlack}</button>
       <div class="nav-title">Магазин</div>
       <div></div>
     </header>
