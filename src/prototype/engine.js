@@ -3599,10 +3599,60 @@ const handleClick = (e) => {
     }
   }
 
+  const RAIL_SELECTOR = ".home-product-rail, .thumb-strip, .slot-tiles-grid, .catalog-filters";
+  let dragRail = null;
+  let dragStartX = 0;
+  let dragScrollLeft = 0;
+  let didDrag = false;
+
+  const handleMouseDown = (e) => {
+    if (e.button !== 0) return;
+    const rail = e.target.closest(RAIL_SELECTOR);
+    if (!rail) return;
+    dragRail = rail;
+    dragStartX = e.clientX;
+    dragScrollLeft = rail.scrollLeft;
+    didDrag = false;
+    rail.classList.add("is-dragging");
+  };
+
+  const handleMouseMove = (e) => {
+    if (!dragRail) return;
+    const dx = e.clientX - dragStartX;
+    if (Math.abs(dx) > 5) didDrag = true;
+    if (didDrag) {
+      e.preventDefault();
+      dragRail.scrollLeft = dragScrollLeft - dx;
+    }
+  };
+
+  const handleMouseUp = () => {
+    if (!dragRail) return;
+    dragRail.classList.remove("is-dragging");
+    dragRail = null;
+  };
+
+  const handleClickCapture = (e) => {
+    if (didDrag) {
+      e.stopPropagation();
+      e.preventDefault();
+      didDrag = false;
+    }
+  };
+
+  $phoneScreen.addEventListener("mousedown", handleMouseDown);
+  window.addEventListener("mousemove", handleMouseMove);
+  window.addEventListener("mouseup", handleMouseUp);
+  $phoneScreen.addEventListener("click", handleClickCapture, true);
+
   function destroy() {
     destroyed = true;
     clearTimeout(toastTimer);
     $phoneScreen.removeEventListener("click", handleClick);
+    $phoneScreen.removeEventListener("click", handleClickCapture, true);
+    $phoneScreen.removeEventListener("mousedown", handleMouseDown);
+    window.removeEventListener("mousemove", handleMouseMove);
+    window.removeEventListener("mouseup", handleMouseUp);
   }
 
   return {

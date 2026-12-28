@@ -4183,3 +4183,26 @@ p,
   line-height: 1;
   padding-bottom: 1px;
 }
+
+/* Desktop drag-to-scroll for horizontal rails */
+.home-product-rail,
+.thumb-strip,
+.slot-tiles-grid,
+.catalog-filters {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.home-product-rail.is-dragging,
+.thumb-strip.is-dragging,
+.slot-tiles-grid.is-dragging,
+.catalog-filters.is-dragging {
+  cursor: grabbing;
+}
+
+.home-product-rail img,
+.thumb-strip img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
