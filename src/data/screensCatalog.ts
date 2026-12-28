@@ -42,6 +42,14 @@ export const SCREEN_SECTIONS: ScreenSection[] = [
         figmaNode: '45:1853',
       },
       {
+        slug: 'favorites',
+        screenId: 'favorites',
+        stepRole: 'step',
+        title: 'Избранное в Магазине',
+        description: 'Вкладки «Товары» и «Продавцы», фильтры по категориям, удаление по сердечку и добавление в корзину.',
+        figmaNode: '45:1853',
+      },
+      {
         slug: 'shop-to-magnum-bridge',
         screenId: 's0',
         stepRole: 'step',

@@ -40,6 +40,7 @@ const ICONS = {
   /* 5-Tab Shop Icons (IMG_1082) */
   shopStore: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"/><path d="M5 12v8h14v-8"/></svg>`,
   shopHeart: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5l-7.2-6.8A4.8 4.8 0 0112 7a4.8 4.8 0 017.2 6.7L12 20.5z"/></svg>`,
+  shopHeartFilled: `<svg width="21" height="21" viewBox="0 0 24 24" fill="#F14635" stroke="#F14635" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5l-7.2-6.8A4.8 4.8 0 0112 7a4.8 4.8 0 017.2 6.7L12 20.5z"/></svg>`,
   shopCart: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 10.5a1.5 1.5 0 001.5 1.2h8.8a1.5 1.5 0 001.4-1.1L21 8H6.5"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17.5" cy="19.5" r="1.3"/></svg>`,
   shopOrders: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="M9 8.5h6M9 12.5h6M9 16.5h4"/></svg>`,
   shopKasper: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="6" fill="url(#kg)"/><rect x="5.5" y="7" width="8.5" height="9.5" rx="3" fill="#FFFFFF"/><circle cx="8.2" cy="11.5" r="1.2" fill="#2A2E6E"/><circle cx="11.6" cy="11.5" r="1.2" fill="#2A2E6E"/><defs><linearGradient id="kg" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs></svg>`,
@@ -72,6 +73,11 @@ const MAGNUM_CATALOG_EXTRAS = [
 ];
 
 const ALL_MAGNUM_PRODUCTS = [...CART_ITEMS, ...MAGNUM_CATALOG_EXTRAS];
+
+const SHOP_PRODUCTS = [
+  { id: "macbook", cat: "electronics", photo: `${ASSET_BASE}photos/macbook.png?v=5`, name: "Apple MacBook Air 13 M4 / 16 ГБ", price: 1190.00, oldPrice: null, tag: "3% Б", tagColor: "var(--kaspi-green)", rating: "5.0", reviews: "(58)", isShop: true },
+  { id: "sony", cat: "electronics", photo: `${ASSET_BASE}photos/headphones.png?v=5`, name: "Наушники Sony WH-CH520", price: 49.00, oldPrice: 58.00, tag: "-15%", tagColor: "", rating: "4.9", reviews: "(1 240)", isShop: true }
+];
 
 const SLOTS = {
   express: {
@@ -315,6 +321,9 @@ function createInitialState() {
     shopCart: {},
     magnumFilter: "all",
     magnumSort: "popular",
+    favorites: { macbook: true, sony: true, milk: true, tomato: true, coffee: true },
+    favTab: "products",
+    favFilter: "all",
     testMode: false
   };
 }
@@ -468,8 +477,8 @@ function renderShopTabBar(activeTab, cartCount = 4) {
         ${ICONS.shopStore}
         <span>Магазин</span>
       </button>
-      <button class="tab-item ${activeTab === 'fav' ? 'active' : ''}" data-action="tab-noop" type="button">
-        ${ICONS.shopHeart}
+      <button class="tab-item ${activeTab === 'fav' ? 'active' : ''}" data-action="go-favorites" type="button">
+        ${activeTab === 'fav' ? ICONS.shopHeartFilled : ICONS.shopHeart}
         <span>Избранное</span>
       </button>
       <button class="tab-item ${activeTab === 'cart' ? 'active' : ''}" data-action="go-cart" type="button">
@@ -629,12 +638,8 @@ function renderScreenHome() {
 
 function renderScreenShop() {
   const searchSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9E9E9E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
-  const shopProducts = [
-    { id: "sony", photo: `${ASSET_BASE}photos/headphones.png?v=5`, name: "Наушники Sony WH-CH520", price: 49.00, oldPrice: 58.00, tag: "-15%", tagColor: "", rating: "4.9", reviews: "(1 240)" },
-    { id: "macbook", photo: `${ASSET_BASE}photos/macbook.png?v=5`, name: "Apple MacBook Air 13 M4 / 16 ГБ", price: 1190.00, oldPrice: null, tag: "3% Б", tagColor: "var(--kaspi-green)", rating: "5.0", reviews: "(58)" }
-  ];
   const shopCount = Object.values(state.shopCart || {}).reduce((a, b) => a + (b || 0), 0);
-  const shopTotal = shopProducts.reduce((sum, p) => sum + p.price * ((state.shopCart && state.shopCart[p.id]) || 0), 0);
+  const shopTotal = SHOP_PRODUCTS.reduce((sum, p) => sum + p.price * ((state.shopCart && state.shopCart[p.id]) || 0), 0);
 
   return `
     <div class="kaspi-home-top">
@@ -669,13 +674,14 @@ function renderScreenShop() {
       <div class="section-heading" style="font-size:17px;">Вас могут заинтересовать</div>
 
       <div class="product-grid">
-        ${shopProducts.map(item => {
+        ${SHOP_PRODUCTS.map(item => {
           const qty = (state.shopCart && state.shopCart[item.id]) || 0;
+          const isFav = !!(state.favorites && state.favorites[item.id]);
           return `
             <div class="product-card">
               <div class="product-media">
                 <img src="${item.photo}" alt="${item.name}" />
-                <button class="product-fav-btn" data-action="tab-noop" type="button" aria-label="Избранное">${ICONS.shopHeart}</button>
+                <button class="product-fav-btn ${isFav ? 'active' : ''}" data-action="toggle-favorite" data-id="${item.id}" type="button" aria-label="Избранное">${isFav ? ICONS.shopHeartFilled : ICONS.shopHeart}</button>
                 <span class="product-disc-tag" ${item.tagColor ? `style="background:${item.tagColor};"` : ""}>${item.tag}</span>
                 ${qty > 0 ? `
                   <div class="product-in-cart-pill">
@@ -724,6 +730,135 @@ function renderScreenShop() {
     ` : ""}
 
     ${renderShopTabBar("store", getCartCount() + shopCount)}
+  `;
+}
+
+function renderScreenFavorites() {
+  const closeSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`;
+  const sortSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 4l-3 3M7 4l3 3"/><path d="M17 20V4M17 20l-3-3M17 20l3-3"/></svg>`;
+  const shopCount = Object.values(state.shopCart || {}).reduce((a, b) => a + (b || 0), 0);
+  const totalCart = getCartCount() + shopCount;
+
+  const allCatalog = [
+    ...SHOP_PRODUCTS,
+    ...ALL_MAGNUM_PRODUCTS.map(p => ({
+      ...p,
+      tag: p.discount || "3% Б",
+      tagColor: p.discount ? "" : "var(--kaspi-green)",
+      rating: p.rating.split(" ")[0],
+      reviews: p.rating.split(" ").slice(1).join("\u00A0"),
+      isShop: false
+    }))
+  ];
+
+  const favMap = state.favorites || {};
+  let favItems = allCatalog.filter(item => favMap[item.id]);
+
+  if (state.favFilter === "food") {
+    favItems = favItems.filter(item => !item.isShop);
+  } else if (state.favFilter === "electronics") {
+    favItems = favItems.filter(item => item.cat === "electronics");
+  }
+
+  favItems.sort((a, b) => {
+    if (state.magnumSort === "price_asc") return a.price - b.price;
+    if (state.magnumSort === "price_desc") return b.price - a.price;
+    if (state.magnumSort === "rating") return parseFloat(b.rating) - parseFloat(a.rating);
+    return 0;
+  });
+
+  const favFilterChips = [
+    { id: "all", label: "Все" },
+    { id: "food", label: "Продукты питания" },
+    { id: "electronics", label: "Электроника" }
+  ];
+
+  const emptySellersSvg = `
+    <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+      <rect x="12" y="10" width="44" height="44" rx="11" fill="#E6E7EB"/>
+      <circle cx="22.5" cy="22" r="2.6" fill="#FFFFFF"/>
+      <rect x="28.5" y="19.5" width="19" height="5" rx="2.5" fill="#FFFFFF"/>
+      <circle cx="22.5" cy="32" r="2.6" fill="#FFFFFF"/>
+      <rect x="28.5" y="29.5" width="15" height="5" rx="2.5" fill="#FFFFFF"/>
+      <circle cx="22.5" cy="42" r="2.6" fill="#FFFFFF"/>
+      <rect x="28.5" y="39.5" width="11" height="5" rx="2.5" fill="#FFFFFF"/>
+      <path d="M51 62l-10.2-9.6A7.2 7.2 0 0151 42.2a7.2 7.2 0 0110.2 10.2L51 62z" fill="#F14635" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+  `;
+
+  return `
+    <div class="kaspi-nav fav-navbar">
+      <button class="nav-icon-btn" data-action="go-shop" type="button" aria-label="Назад">${ICONS.backBlack}</button>
+      <div class="kaspi-nav-title">Избранное</div>
+      <button class="magnum-close-circle" data-action="go-shop" type="button" aria-label="Закрыть">${closeSvg}</button>
+    </div>
+
+    <div class="fav-segmented-wrap">
+      <div class="fav-segmented" role="tablist" aria-label="Раздел избранного">
+        <button class="fav-seg-btn ${state.favTab === 'products' ? 'active' : ''}" data-action="set-fav-tab" data-tab="products" type="button" role="tab" aria-selected="${state.favTab === 'products'}">Товары</button>
+        <button class="fav-seg-btn ${state.favTab === 'sellers' ? 'active' : ''}" data-action="set-fav-tab" data-tab="sellers" type="button" role="tab" aria-selected="${state.favTab === 'sellers'}">Продавцы</button>
+      </div>
+    </div>
+
+    <div class="scroll-area has-tabbar fav-scroll">
+      ${state.favTab === "products" ? `
+        <div class="catalog-filters fav-filters">
+          <button class="catalog-chip sort-btn fav-sort-icon-btn" data-action="open-sort-sheet" type="button" aria-label="Сортировка">
+            ${sortSvg}
+          </button>
+          ${favFilterChips.map(ch => `
+            <button class="catalog-chip fav-chip ${state.favFilter === ch.id ? 'active' : ''}" data-action="set-fav-filter" data-filter="${ch.id}" type="button">
+              ${ch.label}
+            </button>
+          `).join("")}
+        </div>
+
+        ${favItems.length > 0 ? `
+          <div class="product-grid fav-grid">
+            ${favItems.map(item => {
+              const qty = item.isShop
+                ? ((state.shopCart && state.shopCart[item.id]) || 0)
+                : ((state.cart && state.cart[item.id]) || 0);
+              const cartAction = item.isShop ? "shop-inc" : "cart-inc";
+              return `
+                <div class="product-card fav-product-card">
+                  <div class="product-media">
+                    <img src="${item.photo}" alt="${item.name}" />
+                    <button class="product-fav-btn active" data-action="toggle-favorite" data-id="${item.id}" type="button" aria-label="Убрать из избранного">${ICONS.shopHeartFilled}</button>
+                    ${item.tag ? `<span class="product-disc-tag" ${item.tagColor ? `style="background:${item.tagColor};"` : ""}>${item.tag}</span>` : ""}
+                  </div>
+                  <div class="product-price-row">
+                    <span class="product-price-now ${item.oldPrice ? '' : 'regular'}">${fmtMoneyFull(item.price)}</span>
+                    ${item.oldPrice ? `<span class="product-price-old">${fmtMoneyFull(item.oldPrice)}</span>` : ""}
+                  </div>
+                  <span class="product-sub-pill">Доставка $0 с Kaspi Club</span>
+                  <div class="product-name">${item.name}</div>
+                  <div class="fav-card-bottom">
+                    <div class="product-rating"><strong>${item.rating}</strong><span class="star-red">★</span><span>${item.reviews || ""}</span></div>
+                    <button class="fav-cart-btn ${qty > 0 ? 'has-qty' : ''}" data-action="${cartAction}" data-id="${item.id}" type="button" aria-label="В корзину">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 10.5a1.5 1.5 0 001.5 1.2h8.8a1.5 1.5 0 001.4-1.1L21 8H6.5"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17.5" cy="19.5" r="1.3"/></svg>
+                      ${qty > 0 ? `<span class="fav-cart-qty">${qty}</span>` : ""}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : `
+          <div class="fav-empty-state">
+            ${emptySellersSvg}
+            <div class="fav-empty-title">Вы пока не добавили товары в избранное</div>
+          </div>
+        `}
+      ` : `
+        <div class="fav-empty-state">
+          ${emptySellersSvg}
+          <div class="fav-empty-title">Вы пока не добавили продавцов в избранное</div>
+        </div>
+      `}
+    </div>
+
+    ${renderShopTabBar("fav", totalCart)}
   `;
 }
 
@@ -898,12 +1033,14 @@ function renderScreenMagnum() {
         <div class="product-grid">
           ${products.map(item => {
             const qty = state.cart[item.id] || 0;
+            const isFav = !!(state.favorites && state.favorites[item.id]);
             const [rScore, ...rRest] = item.rating.split(" ");
             const rCount = rRest.join("\u00A0");
             return `
               <div class="product-card magnum-card-clean">
                 <div class="product-media">
                   <img src="${item.photo}" alt="${item.name}" />
+                  <button class="product-fav-btn ${isFav ? 'active' : ''}" data-action="toggle-favorite" data-id="${item.id}" type="button" aria-label="Избранное">${isFav ? ICONS.shopHeartFilled : ICONS.shopHeart}</button>
                   ${item.discount ? `<span class="product-disc-tag">${item.discount}</span>` : ""}
                   ${qty > 0 ? `
                     <div class="product-in-cart-pill">
@@ -3262,7 +3399,7 @@ function render() {
   const prevScrollTop = (lastRenderedScreen === state.screen && prevScrollEl) ? prevScrollEl.scrollTop : 0;
   lastRenderedScreen = state.screen;
   const timeByScreen = {
-    home: "9:41", shop: "9:41", magnum: "9:41", services: "9:41", orders: "18:38",
+    home: "9:41", shop: "9:41", favorites: "19:26", magnum: "9:41", services: "9:41", orders: "18:38",
     s0: "17:18", s1: "17:24", s2: "17:25", s3: "17:26", s4: "17:27",
     s5: "18:40", s6: "10:15", s7: "10:16", s8: "09:05",
     r_home: "18:08", r0: "18:10", r1: "18:11", r2: "18:12", r3: "18:13", r4: "18:12", r5: "18:13",
@@ -3275,6 +3412,7 @@ function render() {
   switch (state.screen) {
     case "home": html = renderScreenHome(); break;
     case "shop": html = renderScreenShop(); break;
+    case "favorites": html = renderScreenFavorites(); break;
     case "magnum": html = renderScreenMagnum(); break;
     case "services": html = renderScreenServices(); break;
     case "orders": html = renderScreenOrders(); break;
@@ -3535,6 +3673,34 @@ const handleClick = (e) => {
     case "go-shop":
       navigate("shop");
       break;
+    case "go-favorites":
+      navigate("favorites");
+      break;
+    case "toggle-favorite": {
+      const fid = actionEl.dataset.id;
+      if (fid) {
+        if (!state.favorites) state.favorites = {};
+        if (state.favorites[fid]) {
+          delete state.favorites[fid];
+          showToast("Удалено из избранного");
+        } else {
+          state.favorites[fid] = true;
+          showToast("Добавлено в избранное");
+        }
+        render();
+      }
+      break;
+    }
+    case "set-fav-tab": {
+      state.favTab = actionEl.dataset.tab === "sellers" ? "sellers" : "products";
+      render();
+      break;
+    }
+    case "set-fav-filter": {
+      state.favFilter = actionEl.dataset.filter || "all";
+      render();
+      break;
+    }
     case "go-magnum":
       navigate("magnum");
       break;
