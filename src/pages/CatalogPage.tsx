@@ -77,7 +77,11 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ theme, onThemeChange }
           </span>
           <span>
             Каталог:{' '}
-            <a href="http://localhost:6006/" target="_blank" rel="noreferrer">
+            <a
+              href={import.meta.env.PROD ? `${import.meta.env.BASE_URL}storybook/` : 'http://localhost:6006/'}
+              target="_blank"
+              rel="noreferrer"
+            >
               Storybook
             </a>{' '}
             <code>(npm run storybook)</code>
