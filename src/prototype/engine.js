@@ -1002,7 +1002,7 @@ function renderScreen1(isLimitExhausted = false) {
 
   return `
     <header class="kaspi-navbar">
-      <button class="nav-icon-btn" data-action="go-s0" type="button" aria-label="Назад">${ICONS.backBlack}</button>
+      <button class="nav-icon-btn" data-action="go-magnum" type="button" aria-label="Назад">${ICONS.backBlack}</button>
       <div class="nav-title">Корзина</div>
       <button class="nav-icon-btn" data-action="tab-noop" type="button" aria-label="Поделиться">${ICONS.share}</button>
     </header>
