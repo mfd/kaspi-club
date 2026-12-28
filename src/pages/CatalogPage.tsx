@@ -31,7 +31,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ theme, onThemeChange }
                 className={`theme-pill__btn ${theme === 'light' ? 'is-active' : ''}`}
                 onClick={() => onThemeChange('light')}
               >
-                Светлый
+                Светлая
               </button>
               <button
                 type="button"
@@ -40,7 +40,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ theme, onThemeChange }
                 className={`theme-pill__btn ${theme === 'dark' ? 'is-active' : ''}`}
                 onClick={() => onThemeChange('dark')}
               >
-                Тёмный
+                Тёмная
               </button>
             </div>
           </div>
