@@ -935,8 +935,8 @@ p,
 }
 
 .catalog-main-island .product-media img {
-  object-fit: contain;
-  padding: 10px;
+  object-fit: cover;
+  padding: 0;
   mix-blend-mode: multiply;
 }
 
