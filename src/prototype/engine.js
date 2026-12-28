@@ -828,6 +828,53 @@ function renderScreenMagnum() {
             </button>
           `).join("")}
         </div>
+        <!-- Wide Promo Banner (matching real Magnum Супер скидки banner) -->
+        <button class="magnum-wide-banner" data-action="set-magnum-filter" data-filter="discount" type="button">
+          <div class="magnum-wide-banner__left">
+            <span class="magnum-promo-brand" style="font-size:17px;">magnum</span>
+            <span style="font-size:11px;font-weight:700;color:#42760D;text-transform:uppercase;letter-spacing:0.03em;">Kaspi Club</span>
+            <span class="magnum-wide-banner__big">−25%</span>
+          </div>
+          <div class="magnum-wide-banner__tiles">
+            <span class="magnum-wide-mini"><img src="${ASSET_BASE}photos/milk.png?v=5" alt="" /><span>−15%</span></span>
+            <span class="magnum-wide-mini"><img src="${ASSET_BASE}photos/tomato.png?v=5" alt="" /><span>−20%</span></span>
+            <span class="magnum-wide-mini"><img src="${ASSET_BASE}photos/lemon.png?v=5" alt="" /><span>−25%</span></span>
+            <span class="magnum-wide-mini"><img src="${ASSET_BASE}photos/coffee.png?v=5" alt="" /><span>−16%</span></span>
+          </div>
+        </button>
+
+        <!-- Horizontal Discount Rail: Товары со скидками (matching real Magnum home) -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:2px;">
+          <div style="font-size:18px;font-weight:700;color:var(--text-primary);">Товары со скидками</div>
+          <button class="link-btn" style="font-size:13.5px;font-weight:500;" data-action="set-magnum-filter" data-filter="discount" type="button">Все</button>
+        </div>
+        <div class="magnum-discount-rail">
+          ${ALL_MAGNUM_PRODUCTS.filter(p => p.discount).slice(0, 6).map(item => {
+            const qty = state.cart[item.id] || 0;
+            return `
+              <div class="magnum-disc-card">
+                <div class="magnum-disc-media">
+                  <img src="${item.photo}" alt="${item.name}" />
+                  <span class="product-disc-tag">${item.discount}</span>
+                  ${qty > 0 ? `
+                    <div class="product-in-cart-pill" style="height:28px;padding:0 4px;">
+                      <button class="product-pill-btn" data-action="cart-dec" data-id="${item.id}" type="button" aria-label="Уменьшить">−</button>
+                      <span>${qty}</span>
+                      <button class="product-pill-btn" data-action="cart-inc" data-id="${item.id}" type="button" aria-label="Добавить">+</button>
+                    </div>
+                  ` : `
+                    <button class="product-plus-btn" style="width:30px;height:30px;font-size:19px;" data-action="cart-inc" data-id="${item.id}" type="button" aria-label="Добавить">+</button>
+                  `}
+                </div>
+                <div class="product-price-row" style="margin-top:5px;">
+                  <span class="product-price-now" style="font-size:14.5px;">${fmtMoneyFull(item.price)}</span>
+                  ${item.oldPrice ? `<span class="product-price-old" style="font-size:11.5px;">${fmtMoneyFull(item.oldPrice)}</span>` : ""}
+                </div>
+                <div class="magnum-disc-name">${item.name}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
       </div>
 
       <!-- Bottom White Island: Sort + Filter Chips + Clean 2-col Kaspi Product Grid -->
@@ -3759,7 +3806,7 @@ const handleClick = (e) => {
     }
   }
 
-  const RAIL_SELECTOR = ".home-product-rail, .thumb-strip, .slot-tiles-grid, .catalog-filters, .magnum-promo-rail, .magnum-cat-grid";
+  const RAIL_SELECTOR = ".home-product-rail, .thumb-strip, .slot-tiles-grid, .catalog-filters, .magnum-promo-rail, .magnum-cat-grid, .magnum-discount-rail";
   let dragRail = null;
   let dragStartX = 0;
   let dragScrollLeft = 0;
