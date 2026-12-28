@@ -419,7 +419,7 @@ export const KitPage: React.FC = () => {
               oldPrice={5.3}
               discount="-15%"
               rating="4.9 (840)"
-              photo={`${import.meta.env.BASE_URL}photos/milk.png?v=2`}
+              photo={`${import.meta.env.BASE_URL}photos/milk.png?v=3`}
               count={productCount}
               onIncrement={() => setProductCount((c) => c + 1)}
               onDecrement={() => setProductCount((c) => Math.max(0, c - 1))}
