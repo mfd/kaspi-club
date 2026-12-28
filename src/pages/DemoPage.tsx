@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { KaspiPhoneFrame } from '../prototype/KaspiPhoneFrame';
 
 interface DemoPageProps {
@@ -12,6 +13,9 @@ export const DemoPage: React.FC<DemoPageProps> = ({ theme, onThemeChange }) => {
       <header className="device-header">
         <h1>Kaspi Club</h1>
         <div className="device-header__bar">
+          <Link to="/" className="device-back-link">
+            ← К списку экранов
+          </Link>
           <div className={`theme-pill ${theme === 'dark' ? 'is-dark-surface' : ''}`} role="tablist" aria-label="Тема">
             <button
               type="button"

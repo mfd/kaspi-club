@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { findScreenBySlug, findSlugByScreenId } from '../data/screensCatalog';
 import { KaspiPhoneFrame } from '../prototype/KaspiPhoneFrame';
 
@@ -30,6 +30,9 @@ export const ScreenPage: React.FC<ScreenPageProps> = ({ theme }) => {
 
   return (
     <div className={`screen-page ${theme === 'dark' ? 'page-dark' : ''}`}>
+      <Link to="/" className="screen-back-pill">
+        ← К списку экранов
+      </Link>
       <KaspiPhoneFrame
         initialScreen={entry.screenId}
         initialSheet={entry.initialSheet ?? null}
