@@ -61,15 +61,15 @@ const MAGNUM_CATALOG_EXTRAS = [
   { id: "cucumber", cat: "produce", photo: `${ASSET_BASE}photos/cucumber.png?v=5`, emoji: "🥒", name: "Огурцы тепличные Миринда", unit: "$2.10 / кг", qty: "0.5 кг", discount: "-6%", oldPrice: 2.35, price: 2.20, rating: "4.6 (497)" },
   { id: "lemon", cat: "produce", photo: `${ASSET_BASE}photos/lemon.png?v=5`, emoji: "🍋", name: "Лимоны свежие Турция 1 кг", unit: "$3.20 / кг", qty: "1 кг", discount: "-25%", oldPrice: 4.25, price: 3.20, rating: "4.8 (338)" },
   { id: "cheese", cat: "dairy", photo: `${ASSET_BASE}photos/cheese.png?v=5`, emoji: "🧀", name: "Сыр творожный Natura 150 г", unit: "$3.10 / шт", qty: "1 шт", discount: "-10%", oldPrice: 3.45, price: 3.10, rating: "4.7 (123)" },
-  { id: "eggs", cat: "dairy", photo: `${ASSET_BASE}photos/eggs.png?v=5`, emoji: "🥚", name: "Яйца куриные отборные С1, 10 шт", unit: "$2.40 / уп", qty: "10 шт", discount: "-11%", oldPrice: 2.70, price: 2.40, rating: "4.9 (982)" },
-  { id: "yogurt", cat: "dairy", photo: `${ASSET_BASE}photos/yogurt.png?v=5`, emoji: "🥣", name: "Йогурт греческий натуральный, 250 г", unit: "$1.85 / шт", qty: "1 шт", discount: null, oldPrice: null, price: 1.85, rating: "4.9 (412)" },
-  { id: "pasta", cat: "grocery", photo: `${ASSET_BASE}photos/pasta.png?v=5`, emoji: "🍝", name: "Спагетти Barilla №5, 500 г", unit: "$1.95 / уп", qty: "500 г", discount: "-15%", oldPrice: 2.30, price: 1.95, rating: "4.9 (1 120)" },
-  { id: "oliveoil", cat: "grocery", photo: `${ASSET_BASE}photos/oliveoil.png?v=5`, emoji: "🫒", name: "Масло оливковое Extra Virgin, 500 мл", unit: "$6.90 / шт", qty: "500 мл", discount: "-18%", oldPrice: 8.40, price: 6.90, rating: "4.8 (285)" },
-  { id: "water", cat: "drinks", photo: `${ASSET_BASE}photos/water.png?v=5`, emoji: "💧", name: "Вода минеральная Evian без газа, 1.5 л", unit: "$1.10 / шт", qty: "1.5 л", discount: null, oldPrice: null, price: 1.10, rating: "4.9 (734)" },
-  { id: "orange", cat: "drinks", photo: `${ASSET_BASE}photos/orange.png?v=5`, emoji: "🍊", name: "Сок апельсиновый и цитрусы, 1 л", unit: "$2.60 / шт", qty: "1 л", discount: "-10%", oldPrice: 2.90, price: 2.60, rating: "4.7 (319)" },
-  { id: "coffee", cat: "drinks", photo: `${ASSET_BASE}photos/coffee.png?v=5`, emoji: "☕", name: "Кофе молотый Lavazza Crema, 250 г", unit: "$5.40 / уп", qty: "250 г", discount: "-16%", oldPrice: 6.45, price: 5.40, rating: "4.9 (876)" },
-  { id: "rice", cat: "grocery", photo: `${ASSET_BASE}photos/rice.png?v=5`, emoji: "🍚", name: "Рис Басмати длиннозёрный, 900 г", unit: "$2.80 / уп", qty: "900 г", discount: null, oldPrice: null, price: 2.80, rating: "4.8 (405)" },
-  { id: "tea", cat: "drinks", photo: `${ASSET_BASE}photos/tea.png?v=5`, emoji: "🍵", name: "Чай листовой ароматный, 100 г", unit: "$2.30 / уп", qty: "100 г", discount: "-12%", oldPrice: 2.60, price: 2.30, rating: "4.8 (528)" }
+  { id: "eggs", cat: "dairy", photo: `${ASSET_BASE}photos/eggs.png?v=6`, emoji: "🥚", name: "Яйца куриные отборные С1, 10 шт", unit: "$2.40 / уп", qty: "10 шт", discount: "-11%", oldPrice: 2.70, price: 2.40, rating: "4.9 (982)" },
+  { id: "yogurt", cat: "dairy", photo: `${ASSET_BASE}photos/yogurt.png?v=6`, emoji: "🥣", name: "Йогурт греческий натуральный, 250 г", unit: "$1.85 / шт", qty: "1 шт", discount: null, oldPrice: null, price: 1.85, rating: "4.9 (412)" },
+  { id: "pasta", cat: "grocery", photo: `${ASSET_BASE}photos/pasta.png?v=6`, emoji: "🍝", name: "Спагетти Barilla №5, 500 г", unit: "$1.95 / уп", qty: "500 г", discount: "-15%", oldPrice: 2.30, price: 1.95, rating: "4.9 (1 120)" },
+  { id: "oliveoil", cat: "grocery", photo: `${ASSET_BASE}photos/oliveoil.png?v=6`, emoji: "🫒", name: "Масло оливковое Extra Virgin, 500 мл", unit: "$6.90 / шт", qty: "500 мл", discount: "-18%", oldPrice: 8.40, price: 6.90, rating: "4.8 (285)" },
+  { id: "water", cat: "drinks", photo: `${ASSET_BASE}photos/water.png?v=6`, emoji: "💧", name: "Вода минеральная Evian без газа, 1.5 л", unit: "$1.10 / шт", qty: "1.5 л", discount: null, oldPrice: null, price: 1.10, rating: "4.9 (734)" },
+  { id: "orange", cat: "drinks", photo: `${ASSET_BASE}photos/orange.png?v=6`, emoji: "🍊", name: "Сок апельсиновый 100%, 1 л", unit: "$2.60 / шт", qty: "1 л", discount: "-10%", oldPrice: 2.90, price: 2.60, rating: "4.7 (319)" },
+  { id: "coffee", cat: "drinks", photo: `${ASSET_BASE}photos/coffee.png?v=6`, emoji: "☕", name: "Кофе молотый Lavazza Crema, 250 г", unit: "$5.40 / уп", qty: "250 г", discount: "-16%", oldPrice: 6.45, price: 5.40, rating: "4.9 (876)" },
+  { id: "rice", cat: "grocery", photo: `${ASSET_BASE}photos/rice.png?v=6`, emoji: "🍚", name: "Рис Басмати длиннозёрный, 900 г", unit: "$2.80 / уп", qty: "900 г", discount: null, oldPrice: null, price: 2.80, rating: "4.8 (405)" },
+  { id: "tea", cat: "drinks", photo: `${ASSET_BASE}photos/tea.png?v=6`, emoji: "🍵", name: "Чай листовой ароматный, 100 г", unit: "$2.30 / уп", qty: "100 г", discount: "-12%", oldPrice: 2.60, price: 2.30, rating: "4.8 (528)" }
 ];
 
 const ALL_MAGNUM_PRODUCTS = [...CART_ITEMS, ...MAGNUM_CATALOG_EXTRAS];
@@ -512,7 +512,7 @@ function renderScreenHome() {
     <div class="kaspi-home-top">
       <div class="kaspi-search-pill">
         ${searchSvg}
-        <span>Поиск по Kaspi.kz</span>
+        <span>Поиск по Kaspi.kz</span><span style="margin-left:auto;color:var(--text-secondary)" aria-hidden="true">📷</span>
       </div>
       <button class="kaspi-cart-icon-btn" data-action="go-cart" type="button" aria-label="Корзина">
         ${ICONS.shopCart}
@@ -520,7 +520,8 @@ function renderScreenHome() {
       </button>
     </div>
 
-    <div class="scroll-area has-tabbar" style="padding-top:0;gap:12px;">
+    <div class="scroll-area has-tabbar home-feed">
+      <button type="button" class="home-season" data-action="go-shop"><span>Новогодняя подборка<strong>Подарки к празднику</strong></span><img src="${ASSET_BASE}photos/headphones.png" alt="" /></button>
       <div class="kaspi-service-grid" style="margin:0 -14px;">
         <button class="kaspi-grid-item" data-action="go-shop" type="button">
           <span class="kaspi-grid-icon"><img src="${ASSET_BASE}icons/png/Shop.png" alt="Магазин" /></span>
@@ -539,7 +540,7 @@ function renderScreenHome() {
           <span>Переводы</span>
         </button>
         <button class="kaspi-grid-item" data-action="go-magnum" type="button">
-          <span class="kaspi-grid-icon"><img src="${ASSET_BASE}icons/png/Magnum.png" alt="Magnum" /></span>
+          <span class="kaspi-grid-icon"><b class="home-magnum-mark">m</b></span>
           <span>Magnum</span>
         </button>
         <button class="kaspi-grid-item" data-action="tab-noop" type="button">
@@ -551,69 +552,48 @@ function renderScreenHome() {
           <span>Госуслуги</span>
         </button>
         <button class="kaspi-grid-item" data-action="go-services" type="button">
-          <span class="kaspi-grid-icon"><img src="${ASSET_BASE}icons/png/Ad.png" alt="Объявления" /></span>
-          <span>Объявления</span>
+          <span class="kaspi-grid-icon"><img src="${ASSET_BASE}icons/png/Ad.png" alt="" /></span>
+          <span>Работа</span>
         </button>
       </div>
 
-      <!-- Native Kaspi financial & subscription tiles -->
+      <div class="home-alipay"><b>Alipay+</b><span><strong>Alipay+</strong>Оплата за границей через QR</span></div>
       <div class="kaspi-fin-grid">
-        <button class="kaspi-fin-tile" data-action="go-sub" type="button" style="border:1.5px solid var(--kaspi-green-tint);">
+        <button class="kaspi-fin-tile" data-action="go-sub" type="button">
           <span class="kaspi-fin-badge" style="background:var(--kaspi-green);">$0</span>
           <div style="min-width:0;">
-            <div style="font-size:13.5px;font-weight:700;color:var(--text-primary);">Kaspi Club</div>
-            <div style="font-size:11.5px;color:var(--kaspi-green-dark);font-weight:500;">${saved > 0 ? `Выгода ${fmtMoneyFull(saved)}` : `${left} доставок за $0`}</div>
+            <div class="home-fin-name">Kaspi Club</div>
+            <div class="home-fin-detail home-fin-saving">${saved > 0 ? `Выгода ${fmtMoneyFull(saved)}` : `${left} доставок за $0`}</div>
           </div>
         </button>
         <button class="kaspi-fin-tile" data-action="tab-noop" type="button">
           <img class="kaspi-fin-img" src="${ASSET_BASE}icons/png/KaspiRed.png" alt="Kaspi Red+" />
           <div style="min-width:0;">
-            <div style="font-size:13.5px;font-weight:700;color:var(--text-primary);">Kaspi Red+</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">Рассрочка 0-0-4</div>
+            <div class="home-fin-name">Kaspi Red+</div>
+            <div class="home-fin-detail">Рассрочка 0-0-4</div>
           </div>
         </button>
         <button class="kaspi-fin-tile" data-action="tab-noop" type="button">
           <img class="kaspi-fin-img" src="${ASSET_BASE}icons/png/Deposit.png" alt="Депозит" />
           <div style="min-width:0;">
-            <div style="font-size:13.5px;font-weight:700;color:var(--text-primary);">Депозит</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">Ставка 20%</div>
+            <div class="home-fin-name">Депозит</div>
+            <div class="home-fin-detail">Ставка 20%</div>
           </div>
         </button>
         <button class="kaspi-fin-tile" data-action="tab-noop" type="button">
           <img class="kaspi-fin-img" src="${ASSET_BASE}icons/png/CashCredit.png" alt="Кредит" />
           <div style="min-width:0;">
-            <div style="font-size:13.5px;font-weight:700;color:var(--text-primary);">Кредит</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">До 2 млн ₸</div>
+            <div class="home-fin-name">Кредит</div>
+            <div class="home-fin-detail">До 2 млн ₸</div>
           </div>
         </button>
       </div>
 
-      <!-- Context bridge card right on Home -->
-      <div class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
-          <div style="flex:1;min-width:0;">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-              <span style="font-size:15.5px;font-weight:700;color:var(--text-primary);">Осталось ${left} из 6 доставок</span>
-            </div>
-            <div class="footnote">
-              Действуют в 5 сервисах.<br/> В корзине MAGNUM 4 товара на $24.00 — выберите удобное время и получите доставку за $0.
-            </div>
-          </div>
-          <img class="kaspi-3d-art" src="${ASSET_BASE}photos/3d/02-services-bag.png" alt="" />
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch;">
-          <button class="btn btn-primary" style="min-height:44px;height:44px;padding:0 12px;font-size:14px;" data-action="go-magnum" type="button">
-            Витрина MAGNUM
-          </button>
-          <button class="btn-secondary-soft" style="min-height:44px;height:44px;padding:0 12px;font-size:14px;" data-action="go-s0" type="button">
-            Заказ Магазина
-          </button>
-        </div>
-      </div>
-
+      <button class="home-tech" data-action="go-shop" type="button"><strong>Ноутбуки в Магазине</strong><img src="${ASSET_BASE}photos/macbook.png" alt="" /></button>
+      <button class="home-order-link" data-action="go-s0" type="button">Мой заказ в Магазине <span>›</span></button>
       <!-- Home Product Showcase Rail (matching Kaspi Home Screen 1) -->
       <div class="section-heading">
-        <span>Товары со скидкой</span>
+        <span>Вы недавно смотрели</span>
         <button class="link-btn" style="font-size:13.5px;font-weight:500;" data-action="go-magnum" type="button">Все</button>
       </div>
       <div class="home-product-rail">

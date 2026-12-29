@@ -4742,8 +4742,8 @@ p,
 .fav-product-card .product-media {
   aspect-ratio: 1 / 1;
   height: auto;
-  background: #F7F7F8;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: transparent;
+  border: none;
   border-radius: 14px;
 }
 
@@ -4926,7 +4926,8 @@ p,
 
 .shop-cat-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: minmax(max-content, 1fr) max-content repeat(3, minmax(max-content, 1fr));
+  overflow-x: auto;
   gap: 12px 4px;
 }
 
@@ -5007,7 +5008,7 @@ p,
 .shop-home-card .product-media {
   aspect-ratio: 1 / 1;
   height: auto;
-  background: #F5F5F7;
+  background: transparent;
   border: none;
   border-radius: 14px;
 }
@@ -5035,3 +5036,80 @@ p,
   padding: 3px 8px;
   font-size: 12px;
 }
+
+.home-season,.home-tech,.home-alipay,.home-order-link{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;text-align:left;border:0;border-radius:14px;padding:12px 16px;font:inherit}
+.home-season{background:#a82a32;color:#fff;min-height:84px}
+.home-season span{font-size:13px}.home-season strong,.home-tech strong{display:block;font-size:21px;line-height:1.15;margin-top:3px}
+.home-season img,.home-tech img{width:26%;height:62px;object-fit:contain}
+.home-magnum-mark{background:#ed006c;color:white;border-radius:9px;display:grid;place-items:center;width:34px;height:34px;font:900 29px/1 Arial}
+.home-alipay,.home-order-link{color:var(--text-primary);background:var(--surface,#fff);justify-content:flex-start;font-size:14px}
+.home-alipay b{color:#176ab0}.home-tech{background:#e2efe9;color:#183d37}.home-order-link{justify-content:space-between}
+
+/* Proportions of the two home banners follow the phone content width. */
+.home-feed {
+  padding: 0 16px 24px;
+  gap: 0;
+  background: var(--surface-card);
+}
+.kaspi-home-top:has(+ .home-feed) { padding-bottom: 4px; }
+.home-feed .home-season {
+  margin-inline: -16px;
+  aspect-ratio: 4.2;
+  min-height: 0;
+  border-radius: 0;
+  background: linear-gradient(110deg, #922c40, #f8c3a9);
+}
+.home-feed .home-season img,
+.home-feed .home-tech img {
+  width: 38%;
+  height: 100%;
+  mix-blend-mode: multiply;
+}
+.home-feed .kaspi-service-grid { border-radius: 0; }
+.home-feed .home-alipay {
+  margin-inline: -16px;
+  min-height: 76px;
+  padding: 12px 16px;
+  gap: 14px;
+  border-block: 1px solid var(--border, #ededed);
+  border-radius: 0;
+  background: var(--surface-card);
+}
+.home-alipay strong { display: block; margin-bottom: 3px; }
+.home-feed .kaspi-fin-grid {
+  grid-template-rows: repeat(2, minmax(54px, auto));
+  grid-template-columns: repeat(2, minmax(205px, 67%));
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 12px;
+  gap: 4px 8px;
+}
+.home-feed .kaspi-fin-grid::-webkit-scrollbar { display: none; }
+.home-feed .kaspi-fin-tile { padding: 4px 0; }
+.home-feed .home-tech {
+  aspect-ratio: 3.4;
+  min-height: 0;
+  background: linear-gradient(110deg, #dce7f8, #d1efe4);
+}
+.home-feed .home-order-link { order: 1; margin-top: 12px; }
+.home-feed .section-heading { margin: 16px 0 8px; }
+
+.home-feed .kaspi-grid-item { font-size: 15px; }
+.home-feed .home-alipay { font-size: 16px; }
+.home-feed .home-alipay b { font-size: 10px; }
+.home-feed .kaspi-fin-img,
+.home-feed .kaspi-fin-badge { width: 48px; height: 48px; }
+.home-fin-name { color: var(--text-primary); font-size: 16px; font-weight: 600; }
+.home-fin-detail { color: var(--text-secondary); font-size: 14px; line-height: 1.3; }
+.home-fin-saving { color: var(--kaspi-green-dark); }
+.home-feed .home-tech { position: relative; overflow: hidden; }
+.home-feed .home-tech strong { width: 48%; z-index: 1; }
+.home-feed .home-tech img {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 49%;
+  height: auto;
+}
+.shop-cat-lbl { white-space: nowrap; word-break: normal; }
